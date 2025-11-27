@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
 <style>
 
 /* GLOBAL FONTS */
@@ -361,6 +363,16 @@ body {
 </head>
 
 <body>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
@@ -369,10 +381,10 @@ body {
     <!-- LOGO -->
     <div>
       <a class="navbar-brand d-flex align-items-center" href="#">
-        <div class="brand-icon">D</div>
-        <span>D’SAKI</span>
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
       </a>
-      <span class="brand-sub">ORGANIC FOODS</span>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
     </div>
 
     <!-- HAMBURGER -->
@@ -383,13 +395,13 @@ body {
     <!-- NAV LINKS -->
     <div class="collapse navbar-collapse justify-content-end" id="mainNav">
       <ul class="navbar-nav gap-4 align-items-center">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="about.html">About Us</a></li>
-        <li><a class="nav-link" href="shop.html">Shop</a></li>
-        <li><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
-        <li><a class="nav-link" href="contact.html">Contact</a></li>
-   <li>
-  <a class="btn btn-shop position-relative" href="cart.html">
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
     <i class="bi bi-cart-fill"></i> Cart
     <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
       0
@@ -409,10 +421,10 @@ body {
 
     <!-- <span class="premium-badge mt-5">PREMIUM MILLET NUTRITION</span> -->
 
-    <h1 class="hero-title"><br><span>About D’SAKI Organic Foods
+    <h1 class="hero-title" data-aos="zoom-in"><br><span>About D’SAKI Organic Foods
 </span></h1>
 
-    <p class="hero-sub">Premium, Trust-Building, Doctor-Ready Nutrition
+    <p class="hero-sub" data-aos="zoom-in">Premium, Trust-Building, Doctor-Ready Nutrition
 
 </p>
 
@@ -433,33 +445,33 @@ body {
     <!-- LEFT BOX -->
     <div class="col-lg-5">
       <div class="story-box">
-        <h1>Our Story</h1>
+        <h1 data-aos="zoom-in">Our Story</h1>
       </div>
     </div>
 
     <!-- RIGHT CONTENT -->
     <div class="col-lg-7">
-      <h2 class="story-title">Who We Are</h2>
-      <p class="story-text">
+      <h2 class="story-title" data-aos="zoom-in">Who We Are</h2>
+      <p class="story-text"data-aos="zoom-in">
         D’SAKI Organic Foods is a women-led millet nutrition company committed to bringing clean, 
         science-backed, traditional food wisdom into modern lifestyles. From sprouted millet protein 
         powders to diabetic-friendly mixes, kids nutrition, soups, and wellness blends – every D’SAKI 
         product is made with care, purity, and clinical-grade standards.
       </p>
-      <p class="story-text">
+      <p class="story-text" data-aos="zoom-in">
         We combine Traditional Millet Knowledge, Modern Food Science, Clean Ingredients, and a Women 
         Empowerment Mission to create healthy foods for every family.
       </p>
 
       <div class="row g-3 mt-4">
-        <div class="col-md-6">
+        <div class="col-md-6" data-aos="zoom-in">
           <div class="mv-card">
             <h5>Mission</h5>
             <p>To create clean, healthy, affordable millet foods for all.</p>
           </div>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-6"data-aos="zoom-in">
           <div class="mv-card">
             <h5>Vision</h5>
             <p>A millet-powered India where every family has access to nutrition-rich food.</p>
@@ -475,11 +487,11 @@ body {
 <section class="values-section" style="background-color: #111B1E;">
   <div class="container">
 
-    <h2>Our Core Values</h2>
+    <h2 data-aos="zoom-in">Our Core Values</h2>
 
     <div class="row g-4">
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-droplet value-icon"></i>
           <div class="value-title">Purity</div>
@@ -487,7 +499,7 @@ body {
         </div>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-award value-icon"></i>
           <div class="value-title">Quality</div>
@@ -495,7 +507,7 @@ body {
         </div>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-shield-check value-icon"></i>
           <div class="value-title">Honesty</div>
@@ -503,7 +515,7 @@ body {
         </div>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-beaker value-icon"></i>
           <div class="value-title">Science</div>
@@ -511,7 +523,7 @@ body {
         </div>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-heart-pulse value-icon"></i>
           <div class="value-title">Empowerment</div>
@@ -519,7 +531,7 @@ body {
         </div>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-4" data-aos="zoom-in">
         <div class="value-box">
           <i class="bi bi-leaf value-icon"></i>
           <div class="value-title">Sustainability</div>
@@ -534,14 +546,14 @@ body {
 
 <section class="founder-section">
 
-  <div class="founder-img">Founder</div>
+  <div class="founder-img" data-aos="zoom-in">Founder</div>
 
-  <h2 class="founder-title">Our Founder</h2>
-  <p class="founder-name">Sasikala Anbalagan</p>
+  <h2 class="founder-title" data-aos="zoom-in">Our Founder</h2>
+  <p class="founder-name" data-aos="zoom-in">Sasikala Anbalagan</p>
 
-  <p class="founder-quote">“Millets are not just food... they are medicine, tradition, and future nutrition.”</p>
+  <p class="founder-quote" data-aos="zoom-in">“Millets are not just food... they are medicine, tradition, and future nutrition.”</p>
 
-  <p class="founder-desc">
+  <p class="founder-desc" data-aos="zoom-in">
     D’SAKI Organic Foods is led by Sasikala Anbalagan, a passionate millet advocate and women empowerment leader. 
     Her mission is to bring millet-based nutrition into every household and support women-led businesses through 
     training, incubation, and sustainable product development.
@@ -551,10 +563,11 @@ body {
 
 <!-- ========================= SECTION 5 ========================= -->
 <section class="container py-5">
-  <h2 class="section-title text-center">Why We Stand Out</h2>
+  <h2 class="section-title text-center" data-aos="zoom-in">Why We Stand Out</h2>
   <div class="row g-4 mt-4">
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-flower3"></i>
         <h5>Sprouted Millet Technology</h5>
@@ -562,7 +575,8 @@ body {
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-shield-check"></i>
         <h5>Clean-label Ingredients</h5>
@@ -570,7 +584,8 @@ body {
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-award-fill"></i>
         <h5>Certified Manufacturing</h5>
@@ -578,7 +593,8 @@ body {
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-people-fill"></i>
         <h5>Women-Empowerment Driven</h5>
@@ -586,7 +602,8 @@ body {
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-box-seam"></i>
         <h5>100+ Millet Products</h5>
@@ -594,7 +611,8 @@ body {
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
       <div class="dsaki-card">
         <i class="bi bi-building-check"></i>
         <h5>Doctor & School Partnerships</h5>
@@ -607,9 +625,10 @@ body {
 
 <!-- ========================= SECTION 6 ========================= -->
 <section class="container py-5">
-      <h2 class="section-title text-center">Certifications</h2>
+      <h2 class="section-title text-center" data-aos="zoom-in">Certifications</h2>
 
-  <div class="cert-bar mt-5">
+  <div class="cert-bar mt-5"data-aos="fade-up"
+     data-aos-duration="3000">
     <span>FSSAI Central License
 </span>
     <span>ISO 22000</span>
@@ -623,34 +642,34 @@ body {
 
 <!-- ========================= SECTION 7 ========================= -->
 <section class="container py-5">
-  <h2 class="section-title text-center mb-4" style="color:#2F4E3D; font-family:'Playfair Display', serif; font-weight:700;">
+  <h2 class="section-title text-center mb-4" style="color:#2F4E3D; font-family:'Playfair Display', serif; font-weight:700;" data-aos="zoom-in">
     Our Facility
   </h2>
 
   <div class="row g-4 facility-wrapper">
 
-    <div class="col-md-3 col-6">
+    <div class="col-md-3 col-6" data-aos="zoom-in">
       <div class="facility-box">
         <i class="bi bi-building-gear"></i>
         <p>Hygienic stainless-steel processing</p>
       </div>
     </div>
 
-    <div class="col-md-3 col-6">
+    <div class="col-md-3 col-6"data-aos="zoom-in">
       <div class="facility-box">
         <i class="bi bi-thermometer-half"></i>
         <p>Temperature-controlled storage</p>
       </div>
     </div>
 
-    <div class="col-md-3 col-6">
+    <div class="col-md-3 col-6" data-aos="zoom-in">
       <div class="facility-box">
         <i class="bi bi-shield-check"></i>
         <p>Batch-wise quality checks</p>
       </div>
     </div>
 
-    <div class="col-md-3 col-6">
+    <div class="col-md-3 col-6" data-aos="zoom-in">
       <div class="facility-box">
         <i class="bi bi-box-seam"></i>
         <p>Manual + automated packing</p>
@@ -663,8 +682,8 @@ body {
 
 <!-- ========================= SECTION 8 ========================= -->
 <section class="container py-5">
-  <h2 class="section-title text-center">Social Impact</h2>
-  <p class="impact-text mt-4 text-center">
+  <h2 class="section-title text-center" data-aos="zoom-in">Social Impact</h2>
+  <p class="impact-text mt-4 text-center" data-aos="zoom-in">
     We work with rural women, home-based entrepreneurs, and Self Help Groups (SHGs)  
     to create sustainable livelihood opportunities under <strong>5 Million Women Foundation</strong>.
   </p>
@@ -672,9 +691,9 @@ body {
 
 <!-- ========================= SECTION 9 ========================= -->
 <section class="cta-section text-center py-5 mb-5">
-  <h2 class="cta-title">Join us in the Millet Health Revolution.</h2>
-  <p class="cta-sub">Eat clean. Eat simple. Eat Millets.</p>
-  <a href="shop.html" class="cta-btn">Explore Our Products</a>
+  <h2 class="cta-title" data-aos="zoom-in">Join us in the Millet Health Revolution.</h2>
+  <p class="cta-sub" data-aos="zoom-in">Eat clean. Eat simple. Eat Millets.</p>
+  <a href="shop.html" class="cta-btn" data-aos="zoom-in">Explore Our Products</a>
 </section>
 
 

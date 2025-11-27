@@ -14,6 +14,8 @@
 <!-- ICONS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
 <link rel="stylesheet" href="style.css">
 <style>
 
@@ -261,6 +263,17 @@ body {
 
 <body>
 
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
+
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
   <div class="container">
@@ -268,10 +281,10 @@ body {
     <!-- LOGO -->
     <div>
       <a class="navbar-brand d-flex align-items-center" href="#">
-        <div class="brand-icon">D</div>
-        <span>D’SAKI</span>
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
       </a>
-      <span class="brand-sub">ORGANIC FOODS</span>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
     </div>
 
     <!-- HAMBURGER -->
@@ -282,13 +295,13 @@ body {
     <!-- NAV LINKS -->
     <div class="collapse navbar-collapse justify-content-end" id="mainNav">
       <ul class="navbar-nav gap-4 align-items-center">
-        <li><a class="nav-link" href="index.html">Home</a></li>
-        <li><a class="nav-link" href="about.html">About Us</a></li>
-        <li><a class="nav-link" href="shop.html">Shop</a></li>
-        <li><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
-        <li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
    <li class="shop">
-  <a class="btn btn-shop position-relative" href="cart.html">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
     <i class="bi bi-cart-fill"></i> Cart
     <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
       0
@@ -308,9 +321,9 @@ body {
 
     <!-- <span class="premium-badge mt-5">PREMIUM MILLET NUTRITION</span> -->
 
-    <h1 class="hero-title"><br><span>Get in Touch</span></h1>
+    <h1 class="hero-title" data-aos="zoom-in"><br><span>Get in Touch</span></h1>
 
-    <p class="hero-sub">We’re here to support your health journey.</p>
+    <p class="hero-sub" data-aos="zoom-in">We’re here to support your health journey.</p>
 
     <!-- <div class="mt-4 d-flex justify-content-center gap-4">
       <button class="hero-btn">Shop Now</button>
@@ -327,7 +340,7 @@ body {
   <div class="row g-4">
 
     <!-- LEFT SIDE ADDRESS BOX -->
-    <div class="col-lg-5">
+    <div class="col-lg-5" data-aos="fade-right">
       <div class="contact-box">
         <h3>Get in Touch</h3>
 
@@ -348,7 +361,7 @@ body {
     </div>
 
     <!-- RIGHT SIDE FORM -->
-    <div class="col-lg-7">
+    <div class="col-lg-7" data-aos="fade-left">
       <div class="form-box">
         <h3>Send us a Message</h3>
 

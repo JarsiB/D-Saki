@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<title>D'SAKI ORGANIC FOODS
+</title>  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAF9F6;
+    }
+    /* GLOBAL FONTS */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+/* BRAND ICON */
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #4A6741;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+/* BRAND NAME */
+.navbar-brand span {
+  color: #4A6741;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ORGANIC FOODS SUBTITLE */
+.brand-sub {
+  font-size: 12px;
+  color: #C7A27A;
+  margin-left: 55px;
+  margin-top: -10px;
+  display: block;
+}
+
+/* NAV LINKS */
+.nav-link {
+  font-weight: 500;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.nav-link:hover {
+  color: #4A6741;
+}
+
+/* SHOP NOW BUTTON NAV */
+.btn-shop {
+  background: #4A6741;
+  color: #fff !important;
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* HERO SECTION GRADIENT */
+.hero-section {
+  background: 
+    linear-gradient(150deg, rgba(63, 99, 72, 0.75), rgba(45, 72, 57, 0.85)),
+    url('https://www.thespruceeats.com/thmb/vWltPs7AqIMveWaz3RAy8mtKLl4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-184617486-51a5a00a4692434abf84f4d0fda24db8.jpg') center/cover no-repeat;
+  
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+
+/* PREMIUM BADGE */
+.premium-badge {
+  display: inline-block;
+  padding: 8px 25px;
+  border: 1px solid #C7A27A;
+  border-radius: 20px;
+  color: #C7A27A;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* HERO TITLE */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero-title span {
+  color: #E3B594;
+}
+
+/* SUB TEXT */
+.hero-sub {
+  font-size: 1.3rem;
+  margin-top: 18px;
+  opacity: 0.9;
+}
+
+/* SHOP NOW BUTTON HERO */
+.hero-btn {
+  background: #D9A574;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+  border: none;
+  font-size: 18px;
+}
+.hero-btn-outline {
+  border: 2px solid #E3B594;
+  color: #E3B594;
+  background: transparent;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+}
+
+/* CERTIFICATIONS */
+.certifications {
+  margin-top: 50px;
+  font-size: 15px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+}
+
+/* ===============================
+   HERO RESPONSIVE MEDIA QUERIES
+   =============================== */
+
+/* Large laptops and desktops (1024px - 1399px) */
+@media (max-width: 1399px) {
+  .hero-title { font-size: 3.6rem; }
+  .hero-sub { font-size: 1.2rem; }
+}
+
+/* Tablets and small laptops (768px - 1023px) */
+@media (max-width: 1023px) {
+  .premium-badge { font-size: 13px; padding: 7px 20px; }
+  .hero-title { font-size: 3rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .hero-btn, .hero-btn-outline { padding: 10px 30px; font-size: 16px; }
+  .certifications { font-size: 14px; }
+}
+
+/* Large mobile screens (576px - 767px) */
+@media (max-width: 767px) {
+  .premium-badge { font-size: 12px; padding: 6px 18px; margin-bottom: 15px; }
+  .hero-title { font-size: 2.4rem; line-height: 1.3; }
+  .hero-sub { font-size: 1rem; }
+  .hero-btn, .hero-btn-outline { font-size: 15px; padding: 10px 25px; }
+  .certifications { font-size: 13px; letter-spacing: 1.5px; }
+}
+
+/* Small mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .premium-badge { font-size: 11px; padding: 5px 15px; }
+  .hero-title { font-size: 1.9rem; line-height: 1.25; }
+  .hero-sub { font-size: 0.9rem; }
+  .hero-btn, .hero-btn-outline { font-size: 14px; padding: 8px 20px; }
+  .certifications { font-size: 12px; letter-spacing: 1px; margin-top: 25px; }
+}
+    .product-card, .related-card {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      overflow: hidden;
+    }
+    .product-main-img {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-top {
+      background: #C79A6E;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      color: white;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .category-text {
+      font-size: 12px;
+      color: #8A8A8A;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #2F4E3D;
+      margin-top: 5px;
+    }
+    .price-text {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2F4E3D;
+    }
+    .product-desc {
+      color: #5f6b63;
+      font-size: 15px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .meta-line {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    .btn-buy {
+      background:#2F4E3D;
+      color:#fff;
+      border-radius:30px;
+      padding: 8px 22px;
+      border:none;
+    }
+    .btn-buy:hover {
+      background:#253c30;
+      color:#fff;
+    }
+
+    /* Related products */
+    .related-img-box {
+      height: 160px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .related-title {
+      font-size: 17px;
+      font-weight: 600;
+      color:#2F4E3D;
+      margin-top:6px;
+    }
+    .related-price {
+      font-size: 16px;
+      font-weight: 700;
+      color:#2F4E3D;
+    }
+    .view-link {
+      color:#C79A6E;
+      font-weight:600;
+      text-decoration:none;
+      font-size: 14px;
+    }
+    .view-link:hover {
+      color:#a97853;
+    }
+  </style>
+</head>
+<body>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <div>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
+      </a>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
+    <i class="bi bi-cart-fill"></i> Cart
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      0
+    </span>
+  </a>
+</li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="container py-5" style="margin-top: 60px;">
+
+  <!-- Back link -->
+  <!-- <a href="product-details1.html" class="mb-4 d-inline-flex align-items-center"
+     style="text-decoration:none;color:#2F4E3D;font-weight:500;">
+    <i class="bi bi-arrow-left me-2"></i> Back to all products
+  </a> -->
+
+  <!-- MAIN DETAIL SECTION -->
+  <div class="row g-4 align-items-stretch" id="detailSection">
+    <div class="col-md-5">
+      <div class="product-card h-100">
+        <div id="detailBadgeBox" class="p-3 pb-0"></div>
+        <div id="detailImgBox" class="product-main-img"></div>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="product-card h-100 p-4 d-flex flex-column">
+        <div class="category-text" id="detailCategoryText"></div>
+        <h1 class="product-title" id="detailTitle"></h1>
+        <div class="mt-2 mb-3">
+          <span class="price-text" id="detailPrice"></span>
+        </div>
+
+        <p class="product-desc" id="detailDesc"></p>
+
+        <div class="mt-3">
+          <div class="meta-line"><strong>Health Goal:</strong> <span id="detailGoal"></span></div>
+          <div class="meta-line"><strong>Pack Size:</strong> <span id="detailSize"></span></div>
+        </div>
+
+        <div class="mt-auto pt-3 d-flex gap-2">
+  <button class="btn-buy">Add to Cart</button>
+
+  <!-- BUY NOW BUTTON -->
+  <button class="btn btn-outline-success rounded-pill" onclick="buyNow()">
+    Buy Now
+  </button>
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <hr class="my-5">
+  <h4 class="mb-3">
+    More in <span id="detailCategoryName"></span>
+  </h4>
+
+  <div class="row g-4" id="relatedContainer">
+    <!-- Related items will be injected here -->
+  </div>
+
+</div>
+
+<script>
+// ================== DATA: ALL PRODUCTS ==================
+// IMPORTANT: ids must match data-id from your main page!
+const productsData = [
+  {
+    id: "protein1",
+    category: "protein",
+    categoryLabel: "PROTEIN POWDERS",
+    title: "Daily Energy Protein",
+    price: 499,
+    size: "250g",
+    goal: "Daily / General",
+    img: "https://png.pngtree.com/png-vector/20240705/ourmid/pngtree-a-scoop-of-protein-powder-png-image_12957389.png",
+    imgBg: "#2F563B",
+    badge: "TOP PICK",
+    shortDesc: "Sprouted millet protein designed for daily energy, stamina and overall vitality."
+  },
+  {
+    id: "protein2",
+    category: "protein",
+    categoryLabel: "PROTEIN POWDERS",
+    title: "Women Wellness Protein",
+    price: 549,
+    size: "250g",
+    goal: "Women 40+",
+    img: "https://static.vecteezy.com/system/resources/thumbnails/044/198/125/small_2x/protein-supplement-powder-in-large-and-small-containers-png.png",
+    imgBg: "#C79A6E",
+    badge: "WOMEN CARE",
+    shortDesc: "Sprouted millet protein focused on women’s hormonal balance, bone and hair health."
+  },
+  {
+    id: "protein3",
+    category: "protein",
+    categoryLabel: "PROTEIN POWDERS",
+    title: "Kids Growth Protein",
+    price: 399,
+    size: "250g",
+    goal: "Kids",
+    img: "https://www.bione.in/wp-content/uploads/2023/04/height-combo.png",
+    imgBg: "#2F563B",
+    badge: "",
+    shortDesc: "Protein-rich sprouted millets for height, strength and immunity in growing children."
+  },
+  {
+    id: "protein4",
+    category: "protein",
+    categoryLabel: "PROTEIN POWDERS",
+    title: "Diabetic Support Protein",
+    price: 459,
+    size: "250g",
+    goal: "Diabetic",
+    img: "https://www.puritanspride.sg/cdn/shop/files/9dd50aaf921acf8d41e7b8beb6e13382.png?v=1737737082",
+    imgBg: "#C79A6E",
+    badge: "",
+    shortDesc: "Low GI millet protein supporting sugar balance and sustained energy for diabetics."
+  },
+
+  // === KIDS EXAMPLE ===
+  {
+    id: "kids1",
+    category: "kids",
+    categoryLabel: "KIDS NUTRITION",
+    title: "Healthy Choco Bites",
+    price: 249,
+    size: "100g",
+    goal: "Kids",
+    img: "https://png.pngtree.com/png-vector/20240509/ourmid/pngtree-a-collection-of-chocolate-bars-organized-in-layers-png-image_12378510.png",
+    imgBg: "#F0BE7A",
+    badge: "KIDS FAVOURITE",
+    shortDesc: "Millet-based choco bites with fiber and nutrients, loved by kids and parents alike."
+  },
+  {
+    id: "kids2",
+    category: "kids",
+    categoryLabel: "KIDS NUTRITION",
+    title: "Millet Drink Mix",
+    price: 299,
+    size: "250g",
+    goal: "Kids",
+    img: "https://shop.health-total.com/wp-content/uploads/2023/01/True-Elements-Millet-Mix-100g.png",
+    imgBg: "#C79A6E",
+    badge: "",
+    shortDesc: "Wholesome drink mix made with sprouted millets, nuts and natural flavours."
+  },
+  {
+    id: "kids3",
+    category: "kids",
+    categoryLabel: "KIDS NUTRITION",
+    title: "Banana Boost Mix",
+    price: 279,
+    size: "250g",
+    goal: "Kids",
+    img: "https://agrihomeo.com/wp-content/uploads/2024/02/BANANA-BOOST-min-1024x988.webp",
+    imgBg: "#F0BE7A",
+    badge: "",
+    shortDesc: "Millet and banana-based nutrition for active kids needing extra energy."
+  },
+  {
+    id: "kids4",
+    category: "kids",
+    categoryLabel: "KIDS NUTRITION",
+    title: "6M+ Baby Porridge",
+    price: 199,
+    size: "100g",
+    goal: "Kids",
+    img: "https://cdn2.tellmebaby.com.au/wp-content/uploads/2020/08/bubs-organic-baby-ancient-grain-porridge-6m.png",
+    imgBg: "#C79A6E",
+    badge: "",
+    shortDesc: "Gentle millet porridge for babies 6 months+, easy to digest and nutrient-dense."
+  },
+  {
+    id: "diabetic1",
+    category: "diabetic",
+    categoryLabel: "DIABETIC CARE",
+    title: "Low GI Millet Malt",
+    price: 349,
+    size: "250g",
+    goal: "diabetic",
+    img: "https://wondereat.in/wp-content/uploads/2024/05/chocolate_malt_front.png",
+    imgBg: "#",
+    badge: "DIABETIC SAFE",
+    shortDesc: "Slow-release energy malt powder supporting stable blood sugar levels."
+  },
+  {
+    id: "diabetic2",
+    category: "diabetic",
+    categoryLabel: "DIABETIC CARE",
+    title: "Diabetic Millet Mix",
+    price: 329,
+    size: "250g",
+    goal: "diabetic",
+    img: "https://5.imimg.com/data5/SELLER/Default/2023/6/319337273/VS/RO/TI/191892567/diabetic-png-500x500.png",
+    imgBg: "#",
+    badge: "DIABETIC SAFE",
+    shortDesc: "Millet mixes tailored for diabetic-friendly rotis, idlis and porridges."
+  },
+  {
+    id: "diabetic3",
+    category: "diabetic",
+    categoryLabel: "DIABETIC CARE",
+    title: "Diabetic Upma Mix",
+    price: 299,
+    size: "250g",
+    goal: "diabetic",
+    img: "https://vimalaorganics.com/wp-content/uploads/2023/12/Diabetic-Upma-Mix-814x1024.jpg",
+    imgBg: "#",
+    badge: "DIABETIC SAFE",
+    shortDesc: "Quick-cook low GI upma mix for a filling, sugar-safe breakfast or dinner."
+  },
+  {
+    id: "diabetic4",
+    category: "diabetic",
+    categoryLabel: "DIABETIC CARE",
+    title: "Diabetic Soup Pack",
+    price: 279,
+    size: "250g",
+    goal: "diabetic",
+    img: "https://www.ecohoy.com/media/catalog/product/cache/1/small_image/600x/9df78eab33525d08d6e5fb8d27136e95/d/i/diabetic_soup_pack_of_4.jpg",
+    imgBg: "#",
+    badge: "DIABETIC SAFE",
+    shortDesc: "Assorted millet-based soups crafted to support digestion and sugar balance."
+  },
+  {
+    id: "diabetic5",
+    category: "diabetic",
+    categoryLabel: "DIABETIC CARE",
+    title: "Diabetic Millet Kanji",
+    price: 289,
+    size: "250g",
+    goal: "diabetic",
+    img: "https://thegoodnessgrocery.com/wp-content/uploads/2023/04/Millet-Kanji-Mix.png",
+    imgBg: "#",
+    badge: "DIABETIC SAFE",
+    shortDesc: "Light, low GI millet kanji ideal for evening or early-morning diabetic nutrition."
+  },
+  {
+    id: "breakfast1",
+    category: "breakfast",
+    categoryLabel: "BREAKFAST MIXES",
+    title: "Sprouted Health Mix",
+    price: 399,
+    size: "500g",
+    goal: "breakfast",
+    img: "https://narchuvaifoods.in/cdn/shop/files/Narchuvaihealthmix_1.png?v=1717729867&width=1200",
+    imgBg: "#",
+    badge: "FAMILY PACK",
+    shortDesc: "Multi-grain sprouted millet health mix for the whole family’s breakfast."
+  },
+  {
+    id: "breakfast2",
+    category: "breakfast",
+    categoryLabel: "BREAKFAST MIXES",
+    title: "Ragi Malt Mix",
+    price: 359,
+    size: "500g",
+    goal: "breakfast",
+    img: "https://www.orgpick.com/cdn/shop/products/WhatsApp_Image_2022-12-10_at_6.46.32_PM-removebg-preview.png?v=1670915906",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Calcium-rich ragi malt for strong bones, perfect as a hot breakfast drink."
+  },
+  {
+    id: "breakfast3",
+    category: "breakfast",
+    categoryLabel: "BREAKFAST MIXES",
+    title: "Millet Kanji Mix",
+    price: 329,
+    size: "250g",
+    goal: "breakfast",
+    img: "https://thegoodnessgrocery.com/wp-content/uploads/2023/04/Millet-Kanji-Mix.png",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Comforting morning kanji made from sprouted millet flakes."
+  },
+  {
+    id: "breakfast4",
+    category: "breakfast",
+    categoryLabel: "BREAKFAST MIXES",
+    title: "Millet Porridge Blend",
+    price: 319,
+    size: "250g",
+    goal: "breakfast",
+    img: "https://m.media-amazon.com/images/I/71nIPllMyOL._SL1500_.jpg",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Instant porridge blends combining millets and pulses for a nourishing start."
+  },
+
+  {
+    id: "soup1",
+    category: "soup",
+    categoryLabel: "SOUP SERIES",
+    title: "Hot & Sour Millet Soup",
+    price: 199,
+    size: "100g",
+    goal: "soup",
+    img: "https://khichdiwala.com/wp-content/uploads/2025/04/Hot-Sour-millet-soup-F-min.png",
+    imgBg: "#",
+    badge: "SOUP SERIES",
+    shortDesc: "Spicy and tangy hot & sour soup with millet goodness for cosy evenings."
+  },
+  {
+    id: "soup2",
+    category: "soup",
+    categoryLabel: "SOUP SERIES",
+    title: "Lemon Coriander Soup",
+    price: 199,
+    size: "100g",
+    goal: "soup",
+    img: "https://i0.wp.com/rocknrollherbs.com/wp-content/uploads/2022/06/LEMON.jpg?fit=800%2C1005&ssl=1",
+    imgBg: "#",
+    badge: "SOUP SERIES",
+    shortDesc: "Light and refreshing millet-based lemon coriander soup for daily detox."
+  },
+  {
+    id: "soup3",
+    category: "soup",
+    categoryLabel: "SOUP SERIES",
+    title: "Tomato Millet Soup",
+    price: 199,
+    size: "100g",
+    goal: "soup",
+    img: "https://5.imimg.com/data5/SELLER/Default/2024/8/444436941/YZ/VM/KB/2044275/millet-soup-fop-1000x1000.png",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Comfort-style tomato soup enriched with millet flour and herbs."
+  },
+  {
+    id: "soup4",
+    category: "soup",
+    categoryLabel: "SOUP SERIES",
+    title: "Digestive Millet Soup",
+    price: 209,
+    size: "100g",
+    goal: "soup",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUMcJu1Pqki3S7KU--_qKhSxoVhhuB-KgUX26bPdObdihrFPtL",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Gut-friendly soup formulation to ease digestion and bloating."
+  },
+  {
+    id: "soup5",
+    category: "soup",
+    categoryLabel: "SOUP SERIES",
+    title: "Pepper Jeera Soup",
+    price: 209,
+    size: "100g",
+    goal: "soup",
+    img: "https://www.bbassets.com/media/uploads/p/l/900457222_1-indiras-jeera-peppper-rasam-paste.jpg",
+    imgBg: "#",
+    badge: "",
+    shortDesc: "Immune-boosting pepper and jeera soup with a warm millet base."
+  },
+
+  {
+    id: "snacks1",
+    category: "snacks",
+    categoryLabel: "SNACKS & COOKIES",
+    title: "Millet Cookies",
+    price: 189,
+    size: "100g",
+    goal: "snacks",
+    img: "https://5.imimg.com/data5/TestImages/ET/EL/WD/SELLER-38812227/bajra-millet-cookies-500x500.png",
+    imgBg: "#",
+    badge: "SNACKS",
+    shortDesc: "Crunchy cookies made with whole millets, jaggery and healthy fats."
+  },
+  {
+    id: "snacks2",
+    category: "snacks",
+    categoryLabel: "SNACKS & COOKIES",
+    title: "Millet Energy Bars",
+    price: 199,
+    size: "100g",
+    goal: "snacks",
+    img: "https://www.haveraw.com/ast/uploads/2023/09/coffee-and-seeds-energy-bars.png",
+    imgBg: "#",
+    badge: "SNACKS",
+    shortDesc: "On-the-go energy bars with nuts, seeds and millet flakes."
+  },
+  {
+    id: "snacks3",
+    category: "snacks",
+    categoryLabel: "SNACKS & COOKIES",
+    title: "Millet Jaggery Chikki",
+    price: 149,
+    size: "100g",
+    goal: "snacks",
+    img: "https://static.vecteezy.com/system/resources/previews/050/493/706/non_2x/jaggery-chikki-on-transparent-background-png.png",
+    imgBg: "#",
+    badge: "SNACKS",
+    shortDesc: "Traditional-style chikki with nutty millets and mineral-rich jaggery."
+  },
+  {
+    id: "snacks4",
+    category: "snacks",
+    categoryLabel: "SNACKS & COOKIES",
+    title: "Instant Millet Dosa Premix",
+    price: 299,
+    size: "250g",
+    goal: "snacks",
+    img: "https://ragalafoods.com/cdn/shop/files/MilletsDosaMIxBackgroundRemoved.png?v=1731654451&width=1200",
+    imgBg: "#",
+    badge: "SNACKS",
+    shortDesc: "Quick dosa premix using millets for a crisp, light and healthy tiffin."
+  },
+  {
+    id: "probiotic1",
+    category: "probiotic",
+    categoryLabel: "PROBIOTIC SERIES",
+    title: "Kids Probiotic Millet Blend",
+    price: 249,
+    size: "100g",
+    goal: "probiotic",
+    img: "https://culturelle.com/cdn/shop/products/culturelle-kids-probiotic-fiber-box-front.png?crop=center&height=600&v=1699556662&width=600",
+    imgBg: "#",
+    badge: "GUT HEALTH",
+    shortDesc: "Quick dosa premix using millets for a crisp, light and healthy tiffin."
+  },
+  {
+    id: "probiotic2",
+    category: "probiotic",
+    categoryLabel: "PROBIOTIC SERIES",
+    title: "Adult Gut Support Blend",
+    price: 259,
+    size: "100g",
+    goal: "probiotic",
+    img: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTSo6HQjxgdjgW_hZXlunZEdT4pyo4bjUWEGEavs7nIR-_49S1F",
+    imgBg: "#",
+    badge: "GUT HEALTH",
+    shortDesc: "Probiotic millet formula to maintain a healthy gut microbiome in adults."
+  },
+  {
+    id: "wellness1",
+    category: "wellness",
+    categoryLabel: "WELLNESS MIXES",
+    title: "PCOD Support Mix",
+    price: 399,
+    size: "250g",
+    goal: "wellness",
+    img: "https://www.teacurry.com/cdn/shop/products/pcos-pcod-support-2.jpg?v=1659506452&width=533",
+    imgBg: "#",
+    badge: "PCOD CARE",
+    shortDesc: "Millet-based PCOD mix aiding hormonal balance and weight regulation."
+  },
+  {
+    id: "wellness2",
+    category: "wellness",
+    categoryLabel: "WELLNESS MIXES",
+    title: "Liver Detox Mix",
+    price: 389,
+    size: "250g",
+    goal: "wellness",
+    img: "https://radiance.co.nz/wp-content/uploads/2025/03/Radiance-Liver-Detox-render_V2.png",
+    imgBg: "#",
+    badge: "PCOD CARE",
+    shortDesc: "Detoxifying millet formulation to support liver cleansing and metabolism."
+  },
+  {
+    id: "wellness3",
+    category: "wellness",
+    categoryLabel: "WELLNESS MIXES",
+    title: "Stem Cell Support Blend",
+    price: 429,
+    size: "250g",
+    goal: "wellness",
+    img: "https://countrylifevitamins.com/cdn/shop/files/stem-cell-support-transparent.png?v=1711504083&width=1500",
+    imgBg: "#",
+    badge: "PCOD CARE",
+    shortDesc: "Antioxidant-rich millet and herbal blend supporting cellular renewal."
+  },
+  {
+    id: "wellness4",
+    category: "wellness",
+    categoryLabel: "WELLNESS MIXES",
+    title: "Weight Loss Blend",
+    price: 379,
+    size: "250g",
+    goal: "wellness",
+    img: "https://img.drz.lazcdn.com/static/pk/p/f425c2f2971ec654c49634b8f0d38184.jpg_720x720q80.jpg_.webp",
+    imgBg: "#",
+    badge: "PCOD CARE",
+    shortDesc: "High-fiber millet wellness mix supporting fat loss and satiety.."
+  },
+
+  // === ADD ALL OTHER PRODUCTS HERE FOLLOWING SAME STRUCTURE ===
+  // Example pattern:
+  // {
+  //   id: "diabetic1",
+  //   category: "diabetic",
+  //   categoryLabel: "DIABETIC CARE",
+  //   title: "Low GI Millet Malt",
+  //   price: 349,
+  //   size: "250g",
+  //   goal: "Diabetic",
+  //   img: "img_diabetic_low_gi_malt.jpg",
+  //   imgBg: "#2F563B",
+  //   badge: "DIABETIC SAFE",
+  //   shortDesc: "Slow-release energy malt powder supporting stable blood sugar levels."
+  // },
+];
+
+// ================== HELPER: GET PRODUCT BY ID ==================
+function getProductById(id) {
+  return productsData.find(p => p.id === id);
+}
+
+// ================== READ ID FROM URL ==================
+const params = new URLSearchParams(window.location.search);
+let currentId = params.get("id");
+
+// Fallback: if no id, show first product
+if (!currentId && productsData.length > 0) {
+  currentId = productsData[0].id;
+}
+
+const currentProduct = getProductById(currentId);
+
+// ================== RENDER MAIN PRODUCT ==================
+function renderMainProduct(p) {
+  if (!p) return;
+
+  // Category, title, price, desc
+  document.getElementById("detailCategoryText").textContent = p.categoryLabel || "";
+  document.getElementById("detailTitle").textContent = p.title;
+  document.getElementById("detailPrice").textContent = "₹" + p.price;
+  document.getElementById("detailDesc").textContent = p.shortDesc;
+  document.getElementById("detailGoal").textContent = p.goal;
+  document.getElementById("detailSize").textContent = p.size;
+  document.getElementById("detailCategoryName").textContent = p.categoryLabel || "";
+
+  // Badge
+  const badgeBox = document.getElementById("detailBadgeBox");
+  badgeBox.innerHTML = "";
+  if (p.badge) {
+    const span = document.createElement("span");
+    span.className = "badge-top";
+    span.textContent = p.badge;
+    badgeBox.appendChild(span);
+  }
+
+  // Image
+  const imgBox = document.getElementById("detailImgBox");
+  imgBox.style.background = p.imgBg || "#C79A6E";
+  imgBox.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = p.img;
+  img.alt = p.title;
+  img.style.maxHeight = "90%";
+  img.style.maxWidth = "90%";
+  imgBox.appendChild(img);
+}
+
+// ================== RENDER RELATED PRODUCTS ==================
+function renderRelatedProducts(p) {
+  const container = document.getElementById("relatedContainer");
+  container.innerHTML = "";
+
+  if (!p) return;
+
+  const related = productsData.filter(
+    item => item.category === p.category && item.id !== p.id
+  );
+
+  if (related.length === 0) {
+    container.innerHTML = "<p>No other products in this category yet.</p>";
+    return;
+  }
+
+  related.forEach(item => {
+    const col = document.createElement("div");
+    col.className = "col-md-3";
+
+    col.innerHTML = `
+      <div class="related-card h-100 d-flex flex-column">
+        <div class="related-img-box" style="background:${item.imgBg || "#C79A6E"}">
+          <img src="${item.img}" alt="${item.title}" style="max-height:90%;max-width:90%;">
+        </div>
+        <div class="p-3 d-flex flex-column">
+          <div class="category-text">${item.categoryLabel || ""}</div>
+          <div class="related-title">${item.title}</div>
+          <div class="mt-2 d-flex justify-content-between align-items-center">
+            <span class="related-price">₹${item.price}</span>
+            <a href="product-details1.html?id=${encodeURIComponent(item.id)}" class="view-link">View →</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(col);
+  });
+}
+
+// ================== INIT PAGE ==================
+if (currentProduct) {
+  renderMainProduct(currentProduct);
+  renderRelatedProducts(currentProduct);
+} else {
+  // if id not found
+  document.getElementById("detailSection").innerHTML =
+    "<p>Product not found.</p>";
+}
+</script>
+
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 style="color: #C79A6E;"data-aos="zoom-in">D’SAKI Organic Foods</h4>
+        <p class="mt-2" style="line-height:1.7;"data-aos="zoom-in">
+          Women-Led Millet Nutrition Company crafting clean, sprouted millet-based foods for holistic wellness.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h6 class="footer-title"data-aos="zoom-in">Quick Links</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="about.html" >About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="Doctor-Kits.html" >Doctor Kits</a></li>
+          <li><a href="#" >Recipes</a></li>
+          <li><a href="#" >Bulk Orders</a></li>
+          <li><a href="contact.html" >Contact Us</a></li>
+        </ul>
+
+      <!-- CUSTOMER CARE -->
+      <div class="col-md-3">
+        <h6 class="footer-title"data-aos="zoom-in">Customer Care</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h6 class="footer-title" data-aos="zoom-in">Contact</h6>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:dsakifoods@gmail.com" >dsakifoods@gmail.com</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+919943133599">+91 99431 33599</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu
+        </p>
+
+        <!-- SOCIAL ICONS (OPTIONAL) -->
+        <div class="footer-social mt-3" data-aos="zoom-in">
+          <i class="bi bi-instagram" ></i>
+          <i class="bi bi-facebook" ></i>
+          <i class="bi bi-youtube" ></i>
+          <i class="bi bi-whatsapp"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center mt-5 pt-3" style="border-top:1px solid #C79A6E33;">
+      <p class="m-0" style="color:#FFFFFFB3;">© 2025 D’SAKI Organic Foods. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  document.getElementById("cartCount").innerText = cart.length;
+}
+updateCartCount();
+</script>
+</body>
+</html>

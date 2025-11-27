@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D'SAKI ORGANIC FOODS
+</title>
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+<style>
+
+/* GLOBAL FONTS */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+/* BRAND ICON */
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #4A6741;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+/* BRAND NAME */
+.navbar-brand span {
+  color: #4A6741;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ORGANIC FOODS SUBTITLE */
+.brand-sub {
+  font-size: 12px;
+  color: #C7A27A;
+  margin-left: 55px;
+  margin-top: -10px;
+  display: block;
+}
+
+/* NAV LINKS */
+.nav-link {
+  font-weight: 500;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.nav-link:hover {
+  color: #4A6741;
+}
+
+/* SHOP NOW BUTTON NAV */
+.btn-shop {
+  background: #4A6741;
+  color: #fff !important;
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+
+/* PRODUCT IMAGE */
+.product-img {
+  height: 380px;
+  background-size: contain;
+  background-position: center;
+  border-radius: 15px;
+  background-repeat: no-repeat;
+}
+
+/* TITLE & PRICE */
+.product-title {
+  font-family:'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #2f4e3d;
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 15px;
+}
+
+.new-price {
+  font-size: 30px;
+  font-weight: 800;
+  color: #3d6646;
+}
+
+.old-price {
+  font-size: 20px;
+  color: #a0a0a0;
+  text-decoration: line-through;
+}
+
+.discount-tag {
+  background: #d9a574;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* QTY + WEIGHT BOX */
+.select-box label {
+  font-weight: 600;
+  color: #2f4e3d;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.qty-input {
+  width: 90px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  height: 45px;
+}
+
+.weight-select {
+  height: 45px;
+  border-radius: 8px;
+}
+
+/* BUTTONS */
+.btn-cart {
+  background: #3d6646;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-buy {
+  background: #d9a574;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-cart:hover { background: #2b4a34; }
+.btn-buy:hover { background: #c48a52; }
+
+/* OTHER PRODUCTS TITLE */
+.section-title {
+  font-family:'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #2f4e3d;
+  margin-top: 50px;
+}
+
+/* MINI PRODUCT CARD */
+.product-card {
+  border:1px solid #eee;
+  border-radius:15px;
+  overflow:hidden;
+  background:white;
+}
+
+.product-card img { width:100%; height:200px; object-fit:contain; }
+
+.btn-view {
+  background:#4A6741;
+  color:#fff;
+  padding:6px 14px;
+  font-size:14px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-view:hover {
+  background:#2f4e3d;
+  color:#fff;
+}
+
+/* Bigger card height */
+.product-card-big {
+  height: 330px; /* adjust height here */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Full title style */
+.product-title-small {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2f4e3d;
+  line-height: 1.3;
+  min-height: 45px; /* makes height equal even for short titles */
+}
+
+/* View Details button */
+.btn-view {
+  background:#4A6741;
+  color:#fff;
+  padding:6px 14px;
+  font-size:14px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+.btn-view:hover {
+  background:#2f4e3d;
+}
+.shop:hover{
+   background: #4A6741;
+     border-radius: 8px;
+
+}
+</style>
+</head>
+
+<body>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <div>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
+      </a>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
+    <i class="bi bi-cart-fill"></i> Cart
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      0
+    </span>
+  </a>
+</li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5" id="productContainer" style="margin-top: 90px;"></div>
+
+<script>
+// ---- PRODUCT DATA ----
+const products = {
+  "power-protein": {
+    title:"Millets Power Protein – Kesar Badam",
+    price:499,
+    oldPrice:699,
+    img:"https://www.sabalamillets.com/cdn/shop/files/kesar-badam-meal_557904f2-e8d5-4d93-9461-a28150118527.jpg?v=1738223643&width=2000",
+    desc:`A premium sprouted millet protein blend using pure Kesar and Badam.
+    Helps build muscles, improves metabolism and boosts daily energy levels.`,
+  },
+  "choco-bites": {
+    title:"Millets Choco Bites",
+    price:299,
+    oldPrice:399,
+    img:"https://mabifmart.com/wp-content/uploads/2024/03/Millet-Choco-balls-Jar.png",
+    desc:`Natural millet choco balls made without maida, sugar or preservatives.
+    Perfect daily snack for growing children.`,
+  },
+  "diabetic-mix": {
+    title:"Diabetic Millet Mix",
+    price:349,
+    oldPrice:449,
+    img:"https://5.imimg.com/data5/SELLER/Default/2023/6/319337273/VS/RO/TI/191892567/diabetic-png-500x500.png",
+    desc:`Low GI millet formula for diabetic and pre-diabetic people.`,
+  },
+  "health-mix": {
+    title:"Sprouted Health Mix",
+    price:399,
+    oldPrice:499,
+    img:"https://roohifoods.com/wp-content/uploads/2024/03/Common-health-mix.png",
+    desc:`Sprouted millet nutrition for breakfast.`,
+  },
+  "fiber-boost": {
+    title:"Millets Fiber Boost Mix",
+    price:329,
+    oldPrice:429,
+    img:"https://5.imimg.com/data5/SELLER/Default/2024/12/476837727/AW/JP/SN/21599376/slimfit-fiber-boost-millet-health-mix-1000x1000.jpg",
+    desc:`High-fiber millet blend that supports gut health.`,
+  },
+  "kids-mix": {
+    title:"Sprouted Kids Health Mix",
+    price:359,
+    oldPrice:459,
+    img:"https://narchuvaifoods.in/cdn/shop/files/Narchuvaihealthmix_1.png?v=1717729867&width=1200",
+    desc:`Designed for children's overall growth.`,
+  }
+};
+
+// get product id from URL
+const pid = new URLSearchParams(window.location.search).get("id");
+const p   = products[pid];
+const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
+
+// render product details
+document.getElementById("productContainer").innerHTML = `
+  <div class="row g-4" >
+    <div class="col-md-6">
+      <div class="product-img" style="background-image:url('${p.img}')" data-aos="zoom-in"></div>
+    </div>
+    <div class="col-md-6">
+      <h1 class="product-title" data-aos="zoom-in">${p.title}</h1>
+      <div class="price-box">
+        <span class="new-price" data-aos="zoom-in">₹${p.price}</span>
+        <span class="old-price" data-aos="zoom-in">₹${p.oldPrice}</span>
+        <span class="discount-tag" data-aos="zoom-in">${discount}% OFF</span>
+      </div>
+      <p data-aos="zoom-in">${p.desc}</p>
+      <div class="row mt-4" data-aos="zoom-in">
+        <div class="col-md-4 select-box">
+          <label>Weight</label>
+          <select class="form-select weight-select">
+            <option>250g</option>
+            <option>500g</option>
+            <option>1Kg</option>
+          </select>
+        </div>
+        <div class="col-md-4 select-box">
+          <label>Quantity</label>
+          <input type="number" value="1" min="1" class="qty-input">
+        </div>
+      </div>
+      <div class="d-flex gap-3 mt-4">
+<button class="btn-cart" onclick="addToCart(this)" data-aos="zoom-in">Add to Cart</button>
+        <button class="btn-buy" data-aos="zoom-in">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+<h3 class="section-title" data-aos="zoom-in">Other Products</h3>
+<div class="row mt-3 p-5">
+  ${Object.keys(products)
+    .filter(key => key !== pid)
+    .slice(0, 3)
+    .map(key => `
+      <div class="col-md-4" data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="product-card product-card-big">
+          <img src="${products[key].img}">
+          <div class="p-3">
+            
+            <!-- FULL TITLE -->
+            <h5 class="product-title-small">${products[key].title}</h5>
+
+            <!-- PRICE + BUTTON SAME ROW -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <p class="new-price m-0">₹${products[key].price}</p>
+              <a href="product-details.html?id=${key}" class="btn-view">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("")}
+</div>
+
+
+`;
+</script>
+
+<script>
+// ---- CART COUNT ----
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  const badge = document.getElementById("cartCount");
+  if (badge) badge.innerText = cart.length;
+}
+
+// ---- ADD TO CART ----
+function addToCart() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  const qtyInput = document.querySelector(".qty-input");
+  const weightSelect = document.querySelector(".weight-select");
+
+  const qty = Math.max(1, Number(qtyInput.value) || 1);
+  const weight = weightSelect.value;
+
+  const existingIndex = cart.findIndex(item => item.id === pid && item.weight === weight);
+
+  if (existingIndex !== -1) {
+    cart[existingIndex].qty += qty;
+  } else {
+    cart.push({
+      id: pid,
+      title: p.title,
+      price: p.price,
+      img: p.img,
+      qty,
+      weight
+    });
+  }
+
+  localStorage.setItem("dsakiCart", JSON.stringify(cart));
+  updateCartCount();
+  alert("Product added to cart successfully!");
+}
+
+// ---- RUN AFTER PAGE LOAD ----
+window.onload = function () {
+  updateCartCount(); // ensures badge loads after navbar exists
+};
+</script>
+
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 style="color: #C79A6E;"data-aos="zoom-in">D’SAKI Organic Foods</h4>
+        <p class="mt-2" style="line-height:1.7;"data-aos="zoom-in">
+          Women-Led Millet Nutrition Company crafting clean, sprouted millet-based foods for holistic wellness.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h6 class="footer-title"data-aos="zoom-in">Quick Links</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="about.html" >About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="Doctor-Kits.html" >Doctor Kits</a></li>
+          <li><a href="#" >Recipes</a></li>
+          <li><a href="#" >Bulk Orders</a></li>
+          <li><a href="contact.html" >Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- CUSTOMER CARE -->
+      <div class="col-md-3">
+        <h6 class="footer-title"data-aos="zoom-in">Customer Care</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h6 class="footer-title" data-aos="zoom-in">Contact</h6>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:dsakifoods@gmail.com" >dsakifoods@gmail.com</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+919943133599">+91 99431 33599</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu
+        </p>
+
+        <!-- SOCIAL ICONS (OPTIONAL) -->
+        <div class="footer-social mt-3" data-aos="zoom-in">
+          <i class="bi bi-instagram" ></i>
+          <i class="bi bi-facebook" ></i>
+          <i class="bi bi-youtube" ></i>
+          <i class="bi bi-whatsapp"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center mt-5 pt-3" style="border-top:1px solid #C79A6E33;">
+      <p class="m-0" style="color:#FFFFFFB3;">© 2025 D’SAKI Organic Foods. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D'SAKI ORGANIC FOODS
+</title>
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+<style>
+
+/* GLOBAL FONTS */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+html, body {
+  scroll-behavior: smooth;
+}
+
+/* Only for small screens (max-width: 576px) */
+@media (max-width: 576px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+}
+
+/* BRAND ICON */
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #4A6741;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+/* BRAND NAME */
+.navbar-brand span {
+  color: #4A6741;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ORGANIC FOODS SUBTITLE */
+.brand-sub {
+  font-size: 12px;
+  color: #C7A27A;
+  margin-left: 55px;
+  margin-top: -10px;
+  display: block;
+}
+
+/* NAV LINKS */
+.nav-link {
+  font-weight: 500;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.nav-link:hover {
+  color: #4A6741;
+}
+
+/* SHOP NOW BUTTON NAV */
+.btn-shop {
+  background: #4A6741;
+  color: #fff !important;
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* HERO SECTION GRADIENT */
+.hero-section {
+  background: 
+    linear-gradient(150deg, rgba(63, 99, 72, 0.75), rgba(45, 72, 57, 0.85)),
+    url('https://www.thespruceeats.com/thmb/vWltPs7AqIMveWaz3RAy8mtKLl4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-184617486-51a5a00a4692434abf84f4d0fda24db8.jpg') center/cover no-repeat;
+  
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+
+/* PREMIUM BADGE */
+.premium-badge {
+  display: inline-block;
+  padding: 8px 25px;
+  border: 1px solid #C7A27A;
+  border-radius: 20px;
+  color: #C7A27A;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* HERO TITLE */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero-title span {
+  color: #E3B594;
+}
+
+/* SUB TEXT */
+.hero-sub {
+  font-size: 1.3rem;
+  margin-top: 18px;
+  opacity: 0.9;
+}
+
+/* SHOP NOW BUTTON HERO */
+.hero-btn {
+  background: #D9A574;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+  border: none;
+  font-size: 18px;
+}
+.hero-btn-outline {
+  border: 2px solid #E3B594;
+  color: #E3B594;
+  background: transparent;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+}
+
+/* CERTIFICATIONS */
+.certifications {
+  margin-top: 50px;
+  font-size: 15px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+}
+
+/* ===============================
+   HERO RESPONSIVE MEDIA QUERIES
+   =============================== */
+
+/* Large laptops and desktops (1024px - 1399px) */
+@media (max-width: 1399px) {
+  .hero-title { font-size: 3.6rem; }
+  .hero-sub { font-size: 1.2rem; }
+}
+
+/* Tablets and small laptops (768px - 1023px) */
+@media (max-width: 1023px) {
+  .premium-badge { font-size: 13px; padding: 7px 20px; }
+  .hero-title { font-size: 3rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .hero-btn, .hero-btn-outline { padding: 10px 30px; font-size: 16px; }
+  .certifications { font-size: 14px; }
+}
+
+/* Large mobile screens (576px - 767px) */
+@media (max-width: 767px) {
+  .premium-badge { font-size: 12px; padding: 6px 18px; margin-bottom: 15px; }
+  .hero-title { font-size: 2.4rem; line-height: 1.3; }
+  .hero-sub { font-size: 1rem; }
+  .hero-btn, .hero-btn-outline { font-size: 15px; padding: 10px 25px; }
+  .certifications { font-size: 13px; letter-spacing: 1.5px; }
+}
+
+/* Small mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .premium-badge { font-size: 11px; padding: 5px 15px; }
+  .hero-title { font-size: 1.9rem; line-height: 1.25; }
+  .hero-sub { font-size: 0.9rem; }
+  .hero-btn, .hero-btn-outline { font-size: 14px; padding: 8px 20px; }
+  .certifications { font-size: 12px; letter-spacing: 1px; margin-top: 25px; }
+}
+
+/* SECTION WRAPPER */
+.dsaki-kit-section {
+  padding: 70px 0;
+}
+
+/* LEFT BOX FOR KIT NAME */
+.dsaki-kit-left {
+  background: #2F563B;
+  border-radius: 20px;
+  height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.dsaki-kit-left h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+/* PCOD BOX COLOR CHANGE */
+.bg-pcod {
+  background: #C79A6E !important;
+}
+
+/* SUBTITLE */
+.dsaki-kit-subtitle {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #C79A6E;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* TITLE */
+.dsaki-kit-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #2F4E3D;
+  margin-bottom: 15px;
+}
+
+/* DESCRIPTION */
+.dsaki-kit-desc {
+  font-size: 18px;
+  color: #2b3d34;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* INSIDE BOX */
+.dsaki-kit-box {
+  border: 1px solid #E6E6E6;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.dsaki-kit-box h5 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2E4A37;
+}
+
+.dsaki-kit-list {
+  columns: 2;
+  padding: 0;
+  margin: 0;
+}
+
+.dsaki-kit-list li {
+  list-style: none;
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #2E4A37;
+}
+
+.dsaki-kit-list li::before {
+  content: "• ";
+  color: #2F4E3D;
+  font-size: 22px;
+  margin-right: 3px;
+}
+
+/* BUTTONS */
+.dsaki-btn-order {
+  background: #2F563B;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 28px;
+  border: none;
+  font-weight: 600;
+}
+
+.dsaki-btn-order:hover {
+  background: #1f3c29;
+}
+
+.dsaki-btn-download {
+  background: transparent;
+  border: 2px solid #2F563B;
+  color: #2F563B;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dsaki-btn-download:hover {
+  background: #2F563B;
+  color: #fff;
+}
+
+/* RESPONSIVE FIXES */
+@media(max-width:768px) {
+      .dsaki-kit-section {
+    padding: 40px 20px; /* gap added on left and right */
+  }
+  .dsaki-kit-left {
+    height: 230px;
+    margin-bottom: 30px;
+  }
+  .dsaki-kit-left h2 {
+    font-size: 32px;
+  }
+  .dsaki-kit-title {
+    font-size: 30px;
+  }
+  .dsaki-kit-list {
+    columns: 1;
+  }
+}
+
+.shop:hover{
+   background: #4A6741;
+     border-radius: 8px;
+
+}
+</style>
+</head>
+
+<body>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <div>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
+      </a>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
+    <i class="bi bi-cart-fill"></i> Cart
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      0
+    </span>
+  </a>
+</li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container hero-content mt-5">
+
+    <!-- <span class="premium-badge mt-5">PREMIUM MILLET NUTRITION</span> -->
+
+    <h1 class="hero-title"><br><span data-aos="zoom-in">Doctor Kits</span></h1>
+
+    <p class="hero-sub">Clinical-grade millet solutions for specific health needs.</p>
+
+    <div class="mt-4 d-flex justify-content-center gap-4">
+      <!-- <button class="hero-btn">Shop Now</button> -->
+      <!-- <button class="hero-btn-outline">View Catalog</button> -->
+    </div>
+
+    <!-- <p class="certifications mt-4">FSSAI LICENSED • ISO 22000 • HACCP • HALAL • WOMEN-LED</p> -->
+  </div>
+</section>
+
+
+
+<!-- ================= DIABETES KIT ================= -->
+<div class="container dsaki-kit-section">
+  <div class="row align-items-center g-5">
+
+    <div class="col-lg-6" data-aos="zoom-in">
+      <div class="dsaki-kit-left">
+        <h2>Diabetes Kit</h2>
+      </div>
+    </div>
+
+    <div class="col-lg-6" data-aos="fade-left">
+      <div class="dsaki-kit-subtitle">LOW GI • BLOOD SUGAR CONTROL • DAILY ENERGY</div>
+      <h2 class="dsaki-kit-title">Diabetes Control Kit</h2>
+
+      <p class="dsaki-kit-desc">
+        A 30-day plan to manage blood sugar levels naturally using low-GI millet formulations.
+      </p>
+
+      <div class="dsaki-kit-box">
+        <h5>What's Inside:</h5>
+        <ul class="dsaki-kit-list">
+          <li>Diabetic Millet Mix</li>
+          <li>Diabetic Soup Mix</li>
+          <li>Probiotic Blend</li>
+          <li>Diabetic Millet Malt</li>
+          <li>Millet Kanji</li>
+        </ul>
+      </div>
+
+      <button class="dsaki-btn-order">Order Kit</button>
+    <a href="doctor_kits.pdf" target="_blank" rel="noopener noreferrer" class="dsaki-btn-download ms-3">
+  Download Plan PDF
+</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= PCOD KIT ================= -->
+<div class="container dsaki-kit-section">
+  <div class="row align-items-center g-5 flex-lg-row-reverse">
+
+    <div class="col-lg-6"data-aos="zoom-in">
+      <div class="dsaki-kit-left bg-pcod">
+        <h2>PCOD Kit</h2>
+      </div>
+    </div>
+
+    <div class="col-lg-6" data-aos="fade-right">
+      <div class="dsaki-kit-subtitle">HORMONE BALANCE • WEIGHT CONTROL</div>
+      <h2 class="dsaki-kit-title">PCOD / PCOS Support Kit</h2>
+
+      <p class="dsaki-kit-desc">
+        Supports hormonal balance, reduces insulin resistance, and aids in weight management.
+      </p>
+
+      <div class="dsaki-kit-box">
+        <h5>What's Inside:</h5>
+        <ul class="dsaki-kit-list">
+          <li>PCOD Millet Mix</li>
+          <li>Women Wellness Mix</li>
+          <li>Liver Detox Mix</li>
+          <li>Diabetic Millet Mix</li>
+          <li>Probiotic Blend</li>
+        </ul>
+      </div>
+
+      <button class="dsaki-btn-order">Order Kit</button>
+ <a href="doctor_kits.pdf" target="_blank" rel="noopener noreferrer" class="dsaki-btn-download ms-3">
+  Download Plan PDF
+</a>    </div>
+
+  </div>
+</div>
+
+
+<!-- ================= PREGNANCY KIT ================= -->
+<div class="container dsaki-kit-section">
+  <div class="row align-items-center g-5 flex-lg-row-reverse">
+
+    <!-- RIGHT COLOR BOX -->
+  
+
+    <!-- LEFT CONTENT -->
+    <div class="col-lg-6"data-aos="fade-left">
+      <div class="dsaki-kit-subtitle">IRON • CALCIUM • FETAL GROWTH</div>
+      <h2 class="dsaki-kit-title">Pregnancy Nutrition Kit</h2>
+
+      <p class="dsaki-kit-desc">
+        Essential nutrition for mother and baby, focusing on Iron, Calcium, and Folate.
+      </p>
+
+      <div class="dsaki-kit-box">
+        <h5>What's Inside:</h5>
+        <ul class="dsaki-kit-list">
+          <li>Pregnancy Millet Mix</li>
+          <li>Ragi Almond Mix</li>
+          <li>Sprouted Health Mix</li>
+        </ul>
+      </div>
+
+      <button class="dsaki-btn-order">Order Kit</button>
+ <a href="doctor_kits.pdf" target="_blank" rel="noopener noreferrer" class="dsaki-btn-download ms-3">
+  Download Plan PDF
+</a>    </div>
+
+
+      <div class="col-lg-6"data-aos="zoom-in">
+      <div class="dsaki-kit-left" style="background:#2F563B;">
+        <h2>Pregnancy Kit</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= BONE HEALTH KIT ================= -->
+<div class="container dsaki-kit-section">
+  <div class="row align-items-center g-5">
+
+    <!-- LEFT COLOR BOX -->
+    
+
+    <!-- RIGHT CONTENT -->
+    <div class="col-lg-6"data-aos="fade-right">
+      <div class="dsaki-kit-subtitle">CALCIUM • JOINT STRENGTH • MOBILITY</div>
+      <h2 class="dsaki-kit-title">Bone Health Kit</h2>
+
+      <p class="dsaki-kit-desc">
+        High calcium millet blends to strengthen bones and joints, ideal for seniors and women.
+      </p>
+
+      <div class="dsaki-kit-box">
+        <h5>What's Inside:</h5>
+        <ul class="dsaki-kit-list">
+          <li>Women 40+ Bone Strength Protein</li>
+          <li>Ragi Malt</li>
+          <li>Anti-inflammatory Soup</li>
+        </ul>
+      </div>
+
+      <button class="dsaki-btn-order">Order Kit</button>
+ <a href="doctor_kits.pdf" target="_blank" rel="noopener noreferrer" class="dsaki-btn-download ms-3">
+  Download Plan PDF
+</a>    </div>
+
+
+    <div class="col-lg-6"data-aos="zoom-in">
+      <div class="dsaki-kit-left" style="background:#C79A6E;">
+        <h2>Bone Health Kit</h2>
+      </div>
+    </div>
+
+    
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 style="color: #C79A6E;"data-aos="zoom-in">D’SAKI Organic Foods</h4>
+        <p class="mt-2" style="line-height:1.7;"data-aos="zoom-in">
+          Women-Led Millet Nutrition Company crafting clean, sprouted millet-based foods for holistic wellness.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h6 class="footer-title"data-aos="zoom-in">Quick Links</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="about.html" >About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="Doctor-Kits.html" >Doctor Kits</a></li>
+          <li><a href="#" >Recipes</a></li>
+          <li><a href="#" >Bulk Orders</a></li>
+          <li><a href="contact.html" >Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- CUSTOMER CARE -->
+      <div class="col-md-3">
+        <h6 class="footer-title"data-aos="zoom-in">Customer Care</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h6 class="footer-title" data-aos="zoom-in">Contact</h6>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:dsakifoods@gmail.com" >dsakifoods@gmail.com</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+919943133599">+91 99431 33599</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu
+        </p>
+
+        <!-- SOCIAL ICONS (OPTIONAL) -->
+        <div class="footer-social mt-3" data-aos="zoom-in">
+          <i class="bi bi-instagram" ></i>
+          <i class="bi bi-facebook" ></i>
+          <i class="bi bi-youtube" ></i>
+          <i class="bi bi-whatsapp"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center mt-5 pt-3" style="border-top:1px solid #C79A6E33;">
+      <p class="m-0" style="color:#FFFFFFB3;">© 2025 D’SAKI Organic Foods. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  document.getElementById("cartCount").innerText = cart.length;
+}
+updateCartCount();
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D'SAKI ORGANIC FOODS
+</title>
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* GLOBAL FONTS */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+/* BRAND ICON */
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #4A6741;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+/* BRAND NAME */
+.navbar-brand span {
+  color: #4A6741;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ORGANIC FOODS SUBTITLE */
+.brand-sub {
+  font-size: 12px;
+  color: #C7A27A;
+  margin-left: 55px;
+  margin-top: -10px;
+  display: block;
+}
+
+/* NAV LINKS */
+.nav-link {
+  font-weight: 500;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.nav-link:hover {
+  color: #4A6741;
+}
+
+/* SHOP NOW BUTTON NAV */
+.btn-shop {
+  background: #4A6741;
+  color: #fff !important;
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* HERO SECTION GRADIENT */
+.hero-section {
+  background: 
+    linear-gradient(150deg, rgba(63, 99, 72, 0.75), rgba(45, 72, 57, 0.85)),
+    url('https://www.thespruceeats.com/thmb/vWltPs7AqIMveWaz3RAy8mtKLl4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-184617486-51a5a00a4692434abf84f4d0fda24db8.jpg') center/cover no-repeat;
+  
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+
+/* PREMIUM BADGE */
+.premium-badge {
+  display: inline-block;
+  padding: 8px 25px;
+  border: 1px solid #C7A27A;
+  border-radius: 20px;
+  color: #C7A27A;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* HERO TITLE */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero-title span {
+  color: #E3B594;
+}
+
+/* SUB TEXT */
+.hero-sub {
+  font-size: 1.3rem;
+  margin-top: 18px;
+  opacity: 0.9;
+}
+
+/* SHOP NOW BUTTON HERO */
+.hero-btn {
+  background: #D9A574;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+  border: none;
+  font-size: 18px;
+}
+.hero-btn-outline {
+  border: 2px solid #E3B594;
+  color: #E3B594;
+  background: transparent;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+}
+
+/* CERTIFICATIONS */
+.certifications {
+  margin-top: 50px;
+  font-size: 15px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+}
+
+/* ===============================
+   HERO RESPONSIVE MEDIA QUERIES
+   =============================== */
+
+/* Large laptops and desktops (1024px - 1399px) */
+@media (max-width: 1399px) {
+  .hero-title { font-size: 3.6rem; }
+  .hero-sub { font-size: 1.2rem; }
+}
+
+/* Tablets and small laptops (768px - 1023px) */
+@media (max-width: 1023px) {
+  .premium-badge { font-size: 13px; padding: 7px 20px; }
+  .hero-title { font-size: 3rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .hero-btn, .hero-btn-outline { padding: 10px 30px; font-size: 16px; }
+  .certifications { font-size: 14px; }
+}
+
+/* Large mobile screens (576px - 767px) */
+@media (max-width: 767px) {
+  .premium-badge { font-size: 12px; padding: 6px 18px; margin-bottom: 15px; }
+  .hero-title { font-size: 2.4rem; line-height: 1.3; }
+  .hero-sub { font-size: 1rem; }
+  .hero-btn, .hero-btn-outline { font-size: 15px; padding: 10px 25px; }
+  .certifications { font-size: 13px; letter-spacing: 1.5px; }
+}
+
+/* Small mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .premium-badge { font-size: 11px; padding: 5px 15px; }
+  .hero-title { font-size: 1.9rem; line-height: 1.25; }
+  .hero-sub { font-size: 0.9rem; }
+  .hero-btn, .hero-btn-outline { font-size: 14px; padding: 8px 20px; }
+  .certifications { font-size: 12px; letter-spacing: 1px; margin-top: 25px; }
+}
+
+/* LEFT BOX */
+.contact-box {
+  background: #2F563B;
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  height: 100%;
+}
+
+.contact-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.contact-box p,
+.contact-box li {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.contact-divider {
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin: 25px 0;
+}
+
+/* FORM AREA */
+.form-box {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #eee;
+}
+
+.form-box h3 {
+  color: #2F4E3D;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.enquiry-btn {
+  background: #2F563B;
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 35px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.enquiry-btn:hover {
+  background: #1d3a29;
+}
+
+/* RESPONSIVE FIX */
+@media(max-width: 768px) {
+  .contact-box { margin-bottom: 20px; }
+}
+.shop:hover{
+   background: #4A6741;
+     border-radius: 8px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <div>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="brand-icon">D</div>
+        <span>D’SAKI</span>
+      </a>
+      <span class="brand-sub">ORGANIC FOODS</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About Us</a></li>
+        <li><a class="nav-link" href="shop.html">Shop</a></li>
+        <li><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html">
+    <i class="bi bi-cart-fill"></i> Cart
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      0
+    </span>
+  </a>
+</li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container hero-content mt-5">
+
+    <!-- <span class="premium-badge mt-5">PREMIUM MILLET NUTRITION</span> -->
+
+    <h1 class="hero-title"><br><span>Get in Touch</span></h1>
+
+    <p class="hero-sub">We’re here to support your health journey.</p>
+
+    <!-- <div class="mt-4 d-flex justify-content-center gap-4">
+      <button class="hero-btn">Shop Now</button>
+      <button class="hero-btn-outline">View Catalog</button>
+    </div>
+
+    <p class="certifications mt-4">FSSAI LICENSED • ISO 22000 • HACCP • HALAL • WOMEN-LED</p> -->
+  </div>
+</section>
+
+
+
+<section class="container py-5">
+  <div class="row g-4">
+
+    <!-- LEFT SIDE ADDRESS BOX -->
+    <div class="col-lg-5">
+      <div class="contact-box">
+        <h3>Get in Touch</h3>
+
+        <p class="fw-bold mb-1">Registered Office</p>
+        <p>D’SAKI Organic Foods<br>Poonamallee, Chennai – Tamil Nadu, India</p>
+
+        <p class="fw-bold mb-1 mt-4">Call / WhatsApp</p>
+        <p>+91 99431 33599<br><small>Mon-Sat: 9:30 AM – 7:00 PM</small></p>
+
+        <p class="fw-bold mb-1 mt-4">Email Support</p>
+        <p>dsakifoods@gmail.com</p>
+
+        <div class="contact-divider"></div>
+
+        <p class="fw-bold mb-1">Bulk Orders & Doctor Tie-Ups</p>
+        <p>Schools | Colleges | Hospitals</p>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="col-lg-7">
+      <div class="form-box">
+        <h3>Send us a Message</h3>
+
+        <form>
+          <label class="mb-1 fw-semibold">Full Name</label>
+          <input type="text" class="form-control mb-3" placeholder="Enter your name">
+
+          <label class="mb-1 fw-semibold">Email Address</label>
+          <input type="email" class="form-control mb-3" placeholder="Enter your email">
+
+          <label class="mb-1 fw-semibold">Enquiry Type</label>
+          <select class="form-select mb-3">
+            <option>Product Enquiry</option>
+            <option>Doctor Partnership</option>
+            <option>Bulk Order</option>
+            <option>Others</option>
+          </select>
+
+          <label class="mb-1 fw-semibold">Message</label>
+          <textarea class="form-control" rows="5" placeholder="How can we help you?"></textarea>
+
+          <!-- BUTTON -->
+          <button type="submit" class="enquiry-btn mt-4">
+            Send Enquiry
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 style="color: #C79A6E;"data-aos="zoom-in">D’SAKI Organic Foods</h4>
+        <p class="mt-2" style="line-height:1.7;"data-aos="zoom-in">
+          Women-Led Millet Nutrition Company crafting clean, sprouted millet-based foods for holistic wellness.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h6 class="footer-title"data-aos="zoom-in">Quick Links</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="about.html" >About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="Doctor-Kits.html" >Doctor Kits</a></li>
+          <li><a href="#" >Recipes</a></li>
+          <li><a href="#" >Bulk Orders</a></li>
+          <li><a href="contact.html" >Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- CUSTOMER CARE -->
+      <div class="col-md-3">
+        <h6 class="footer-title"data-aos="zoom-in">Customer Care</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h6 class="footer-title" data-aos="zoom-in">Contact</h6>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:dsakifoods@gmail.com" >dsakifoods@gmail.com</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+919943133599">+91 99431 33599</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu
+        </p>
+
+        <!-- SOCIAL ICONS (OPTIONAL) -->
+        <div class="footer-social mt-3" data-aos="zoom-in">
+          <i class="bi bi-instagram" ></i>
+          <i class="bi bi-facebook" ></i>
+          <i class="bi bi-youtube" ></i>
+          <i class="bi bi-whatsapp"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center mt-5 pt-3" style="border-top:1px solid #C79A6E33;">
+      <p class="m-0" style="color:#FFFFFFB3;">© 2025 D’SAKI Organic Foods. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  document.getElementById("cartCount").innerText = cart.length;
+}
+updateCartCount();
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

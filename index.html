@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D'SAKI ORGANIC FOODS
+</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+<style>
+
+/* GLOBAL FONTS */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b2b2b;
+}
+
+/* BRAND ICON */
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #4A6741;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-right: 10px;
+}
+
+/* BRAND NAME */
+.navbar-brand span {
+  color: #4A6741;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+/* ORGANIC FOODS SUBTITLE */
+.brand-sub {
+  font-size: 12px;
+  color: #C7A27A;
+  margin-left: 55px;
+  margin-top: -10px;
+  display: block;
+}
+
+
+
+/* NAV LINKS */
+.nav-link {
+  font-weight: 500;
+  font-size: 18px;
+  transition: 0.2s;
+}
+.nav-link:hover {
+  color: #4A6741;
+}
+
+/* SHOP NOW BUTTON NAV */
+.btn-shop {
+  background: #4A6741;
+  color: #fff !important;
+  padding: 8px 25px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.shop:hover{
+   background: #4A6741;
+     border-radius: 8px;
+
+}
+
+/* HERO SECTION GRADIENT */
+.hero-section {
+  background: 
+    linear-gradient(150deg, rgba(63, 99, 72, 0.75), rgba(45, 72, 57, 0.85)),
+    url('https://www.thespruceeats.com/thmb/vWltPs7AqIMveWaz3RAy8mtKLl4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-184617486-51a5a00a4692434abf84f4d0fda24db8.jpg') center/cover no-repeat;
+  
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+
+/* PREMIUM BADGE */
+.premium-badge {
+  display: inline-block;
+  padding: 8px 25px;
+  border: 1px solid #C7A27A;
+  border-radius: 20px;
+  color: #C7A27A;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* HERO TITLE */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hero-title span {
+  color: #E3B594;
+}
+
+/* SUB TEXT */
+.hero-sub {
+  font-size: 1.3rem;
+  margin-top: 18px;
+  opacity: 0.9;
+}
+
+/* SHOP NOW BUTTON HERO */
+.hero-btn {
+  background: #D9A574;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+  border: none;
+  font-size: 18px;
+}
+.hero-btn-outline {
+  border: 2px solid #E3B594;
+  color: #E3B594;
+  background: transparent;
+  border-radius: 10px;
+  padding: 12px 35px;
+  font-weight: 600;
+}
+
+/* CERTIFICATIONS */
+.certifications {
+  margin-top: 50px;
+  font-size: 15px;
+  opacity: 0.9;
+  letter-spacing: 2px;
+}
+
+/* ===============================
+   HERO RESPONSIVE MEDIA QUERIES
+   =============================== */
+
+/* Large laptops and desktops (1024px - 1399px) */
+@media (max-width: 1399px) {
+  .hero-title { font-size: 3.6rem; }
+  .hero-sub { font-size: 1.2rem; }
+}
+
+/* Tablets and small laptops (768px - 1023px) */
+@media (max-width: 1023px) {
+  .premium-badge { font-size: 13px; padding: 7px 20px; }
+  .hero-title { font-size: 3rem; }
+  .hero-sub { font-size: 1.1rem; }
+  .hero-btn, .hero-btn-outline { padding: 10px 30px; font-size: 16px; }
+  .certifications { font-size: 14px; }
+}
+
+/* Large mobile screens (576px - 767px) */
+@media (max-width: 767px) {
+  .premium-badge { font-size: 12px; padding: 6px 18px; margin-bottom: 15px; }
+  .hero-title { font-size: 2.4rem; line-height: 1.3; }
+  .hero-sub { font-size: 1rem; }
+  .hero-btn, .hero-btn-outline { font-size: 15px; padding: 10px 25px; }
+  .certifications { font-size: 13px; letter-spacing: 1.5px; }
+}
+
+/* Small mobile phones (480px and below) */
+@media (max-width: 480px) {
+  .premium-badge { font-size: 11px; padding: 5px 15px; }
+  .hero-title { font-size: 1.9rem; line-height: 1.25; }
+  .hero-sub { font-size: 0.9rem; }
+  .hero-btn, .hero-btn-outline { font-size: 14px; padding: 8px 20px; }
+  .certifications { font-size: 12px; letter-spacing: 1px; margin-top: 25px; }
+}
+
+
+</style>
+</head>
+
+<body>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,       // animation speed (smooth)
+  easing: 'ease-in-out', // smooth easing
+  once: true,           // animate only once
+  mirror: false,        // no reverse animation
+  offset: 120           // smooth start point
+});
+</script>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white py-3 shadow-sm fixed-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <div>
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <div class="brand-icon" data-aos="zoom-in">D</div>
+        <span data-aos="zoom-in">D’SAKI</span>
+      </a>
+      <span class="brand-sub" data-aos="zoom-in">ORGANIC FOODS</span>
+    </div>
+
+    <!-- HAMBURGER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS -->
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li data-aos="zoom-in"><a class="nav-link" href="index.html">Home</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="about.html">About Us</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="Doctor-Kits.html">Doctor Kits</a></li>
+        <li data-aos="zoom-in"><a class="nav-link" href="contact.html">Contact</a></li>
+   <li class="shop">
+  <a class="btn btn-shop position-relative" href="cart.html" data-aos="zoom-in">
+    <i class="bi bi-cart-fill"></i> Cart
+    <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+      0
+    </span>
+  </a>
+</li>
+
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container hero-content mt-5">
+
+    <span class="premium-badge mt-5"data-aos="zoom-in">PREMIUM MILLET NUTRITION</span>
+
+    <h1 class="hero-title" data-aos="zoom-in">Millets Reimagined for<br><span>Modern Health</span></h1>
+
+    <p class="hero-sub" data-aos="zoom-in">Clean. Science-Backed. Naturally Nutritious.</p>
+
+    <div class="mt-4 d-flex justify-content-center gap-4">
+<a href="shop.html" class="hero-btn d-inline-block" data-aos="zoom-in" style="text-decoration: none;">Shop Now</a>
+      <button class="hero-btn-outline" data-aos="zoom-in">View Catalog</button>
+    </div>
+
+    <p class="certifications mt-4" data-aos="zoom-in">FSSAI LICENSED • ISO 22000 • HACCP • HALAL • WOMEN-LED</p>
+  </div>
+</section>
+
+
+<section class="categories-section py-5">
+  <div class="container text-center">
+
+    <!-- SECTION TITLE -->
+    <h2 class="categories-title" data-aos="zoom-in">Our Categories</h2>
+    <div class="title-underline mx-auto"></div>
+
+    <!-- CATEGORY CARDS -->
+    <div class="row g-4 mt-4">
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Protein Powders</h4>
+          <p>Clean, sprouted millet protein for daily strength.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Kids Nutrition</h4>
+          <p>Healthy alternatives for growing minds & bodies.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Diabetic Care</h4>
+          <p>Low GI millet mixes for blood sugar balance.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Soup Mixes</h4>
+          <p>Instant millet soups for digestion & immunity.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Breakfast Mixes</h4>
+          <p>Sprouted, wholesome, easy morning nutrition.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+        <div class="category-card p-4">
+          <h4 class="category-title">Snacks & Cookies</h4>
+          <p>Guilt-free millet snacks for the whole family.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="bestseller-section py-5" style="background-color: #fcf6f0;">
+  <div class="container">
+    <h2 class="categories-title text-center mb-4" data-aos="zoom-in">Bestsellers</h2>
+    <div class="title-underline mx-auto"></div>
+
+    <div class="row g-4 mt-4">
+
+      <!-- CARD 1 -->
+      <div class="col-12 col-md-6 col-lg-4"data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img"  style="background-image:url('https://www.sabalamillets.com/cdn/shop/files/kesar-badam-meal_557904f2-e8d5-4d93-9461-a28150118527.jpg?v=1738223643&width=2000');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">PROTEIN POWDERS</h6>
+            <h4>Millets Power Protein – Kesar Badam</h4>
+            <p>A premium sprouted millet protein blend made using pure Kesar and Badam. Designed to improve muscle strength, metabolism and daily energy for all age groups.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹499</span>
+<a href="product-details.html?id=power-protein" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://mabifmart.com/wp-content/uploads/2024/03/Millet-Choco-balls-Jar.png');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">KIDS NUTRITION</h6>
+            <h4>Millets Choco Bites</h4>
+            <p>Natural choco millet bites made without maida, white sugar, preservatives, or artificial flavours. A perfect healthy snack for growing kids.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹299</span>
+<a href="product-details.html?id=choco-bites" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://5.imimg.com/data5/SELLER/Default/2023/6/319337273/VS/RO/TI/191892567/diabetic-png-500x500.png');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">DIABETIC CARE</h6>
+            <h4>Diabetic Millet Mix</h4>
+            <p>Low GI millet-based mix that helps maintain blood sugar balance, improves digestion, provides energy and is suitable for diabetic and pre-diabetic individuals.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹349</span>
+<a href="product-details.html?id=diabetic-mix" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://roohifoods.com/wp-content/uploads/2024/03/Common-health-mix.png');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">BREAKFAST MIXES</h6>
+            <h4>Sprouted Health Mix</h4>
+            <p>A nourishing blend of sprouted millets crafted for wholesome breakfast nutrition. Supports immunity, strength, digestion, and overall well-being.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹399</span>
+<a href="product-details.html?id=health-mix" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://5.imimg.com/data5/SELLER/Default/2024/12/476837727/AW/JP/SN/21599376/slimfit-fiber-boost-millet-health-mix-1000x1000.jpg');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">HEALTH ESSENTIALS</h6>
+            <h4>Millets Fiber Boost Mix</h4>
+            <p>Rich in dietary fiber, ideal for improving bowel movement, gut health, and cholesterol balance while keeping you full for a longer time.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹329</span>
+<a href="product-details.html?id=fiber-boost" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="zoom-in">
+        <div class="product-card">
+          <div class="product-img" style="background-image:url('https://narchuvaifoods.in/cdn/shop/files/Narchuvaihealthmix_1.png?v=1717729867&width=1200');">
+            <span class="badge-tag">BESTSELLER</span>
+          </div>
+          <div class="product-content">
+            <h6 class="product-cat">KIDS NUTRITION</h6>
+            <h4>Sprouted Kids Health Mix</h4>
+            <p>Formulated for children’s daily nutritional needs using sprouted millets, natural sweeteners and essential micronutrients for overall growth.</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price">₹359</span>
+<a href="product-details.html?id=kids-mix" class="view-link">View Details →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.product-card {
+  background: #fff;
+  border: 1px solid #f1ede6;
+  border-radius: 18px;
+  overflow: hidden;
+  height: 100%; /* equal height */
+  display: flex;
+  flex-direction: column;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.product-img {
+  height: 220px;
+  background-size: contain;
+  background-position: center;
+  position: relative;
+  background-repeat: no-repeat;
+}
+.bg-cream { background: #d8b184; }
+
+.badge-tag {
+  background: #e9c79e;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #4a4a4a;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-weight: 600;
+}
+
+.product-content {
+  padding: 22px;
+  flex-grow: 1;
+}
+
+.product-cat {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #3d6646;
+  font-weight: 600;
+}
+
+.product-content h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: #2f4e3d;
+}
+
+.product-content p {
+  font-size: 15px;
+  color: #4b564c;
+  margin-top: 10px;
+  line-height: 1.45; /* FULL TEXT, NO DOTS */
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #3d6646;
+}
+
+.view-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: #d19c6d;
+  text-decoration: none;
+}
+
+.view-link:hover { text-decoration: underline; }
+</style>
+
+
+<div class="container dski-wellness-box">
+  <div class="row g-0">
+
+    <!-- LEFT CONTENT -->
+    <div class="col-lg-6 dski-left-panel">
+      <p class="dski-subtitle" data-aos="zoom-in">CLINICAL-GRADE SOLUTIONS</p>
+      <h2 class="dski-main-title" data-aos="zoom-in">Doctor Wellness<br>Kits</h2>
+
+      <p class="dski-desc" data-aos="zoom-in">
+        Scientifically crafted millet solutions for Diabetes, Bone Strength, PCOD, Pregnancy,
+        and Senior Wellness.
+      </p>
+
+      <ul class="dski-tick-list">
+        <li data-aos="zoom-in">Diabetes Care</li>
+        <li data-aos="zoom-in">Bone Strength</li>
+        <li data-aos="zoom-in">PCOD Balance</li>
+        <li data-aos="zoom-in">Senior Wellness</li>
+      </ul>
+
+<a href="Doctor-Kits.html" class="dski-btn" data-aos="zoom-in" style="text-decoration: none;">Explore Doctor Kits</a>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="col-lg-6 dski-right-panel">
+      <h2 class="dski-right-title" data-aos="zoom-in">Doctor Wellness Kits</h2>
+    </div>
+
+  </div>
+</div>
+
+<section class="container py-5">
+  <h2 class="text-center fw-bold mb-5 categories-title"data-aos="zoom-in" >
+    WHY D’SAKI?
+  </h2>
+
+ <div class="row g-4">
+
+  <!-- POINT 1 -->
+  <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+    <div class="p-4 text-center shadow-sm dsaki-why-card">
+      <i class="bi bi-flower3" style="font-size:45px; color:#4A6741;"></i>
+      <h5 class="mt-3 fw-bold" style="color:#2F4E3D;">Sprouted Millet Science</h5>
+      <p class="mt-2" style="color:#4F5D52;">
+        We use only sprouted and cold-processed grains for better digestion and nutrition absorption.
+      </p>
+    </div>
+  </div>
+
+  <!-- POINT 2 -->
+  <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+    <div class="p-4 text-center shadow-sm dsaki-why-card">
+      <i class="bi bi-shield-check" style="font-size:45px; color:#C79A6E;"></i>
+      <h5 class="mt-3 fw-bold" style="color:#2F4E3D;">Clean & Safe Nutrition</h5>
+      <p class="mt-2" style="color:#4F5D52;">
+        No white sugar. No preservatives. No maida. No artificial colours or flavours.
+      </p>
+    </div>
+  </div>
+
+  <!-- POINT 3 -->
+  <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+    <div class="p-4 text-center shadow-sm dsaki-why-card">
+      <i class="bi bi-award-fill" style="font-size:45px; color:#8A633A;"></i>
+      <h5 class="mt-3 fw-bold" style="color:#2F4E3D;">Women-Led & Certified</h5>
+      <p class="mt-2" style="color:#4F5D52;">
+        Our unit is fully women-managed with FSSAI, ISO, HACCP & Halal certifications.
+      </p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+<section style="background-color: #3d6646;">
+<div class="container py-5">
+<div class="text-center">
+  <h2 class="dsaki-test-title"data-aos="zoom-in">What Our Customers Say</h2>
+</div>
+
+  <div class="row g-4">
+
+    <!-- Card 1 -->
+    <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="dsaki-test-card">
+        <div class="dsaki-star">★★★★★</div>
+        <p>"DSAKI’s protein is perfect for daily energy. Very light and tasty. I've replaced my regular health drink with this."</p>
+        <div class="dsaki-author">– Kavitha</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="dsaki-test-card">
+        <div class="dsaki-star">★★★★★</div>
+        <p>"My doctor recommended D’SAKI diabetic mix. Sugar levels are more stable and I feel more energetic throughout the day."</p>
+        <div class="dsaki-author">– Manikandan</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4"data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="dsaki-test-card">
+        <div class="dsaki-star">★★★★★</div>
+        <p>"Kids love the Millets Choco Bites. Healthy and crunchy! Finally a cereal I don't feel guilty giving them."</p>
+        <div class="dsaki-author">– Priya</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+
+
+<div class="container py-5">
+  <h2 class="blog-heading" data-aos="zoom-in">Blog Preview</h2>
+
+  <div class="row g-4">
+
+    <!-- BLOG 1 -->
+    <div class="col-md-4"data-aos="zoom-in">
+      <div class="blog-item">
+        <img src="https://www.aaziban.com/wp-content/uploads/2023/08/health-benefits-of-millet.jpg">
+        <div class="blog-text-box">
+          <span class="blog-tag">Nutrition</span>
+          <h4 class="blog-title">How Millets Improve Gut Health</h4>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG 2 -->
+    <div class="col-md-4"data-aos="zoom-in">
+      <div class="blog-item">
+        <img src="https://www.createkidsclub.com/wp-content/uploads/2016/01/JPEG-image-D10131D3356E-1.jpeg">
+        <div class="blog-text-box">
+          <span class="blog-tag">Daily Meals</span>
+          <h4 class="blog-title">5 Millet Breakfast Ideas for Working Women</h4>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOG 3 -->
+    <div class="col-md-4" data-aos="zoom-in">
+      <div class="blog-item">
+        <img src="https://www.wakefieldsports.com.au/assets/_800xAUTO_crop_center-center_none/Nutritionist-Adelaide1.jpg">
+        <div class="blog-text-box">
+          <span class="blog-tag">Wellness</span>
+          <h4 class="blog-title">Doctor Kits – A Food-Based Approach to Wellness</h4>
+          <a href="#" class="blog-read">Read More →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- COMPANY INFO -->
+      <div class="col-md-4">
+        <h4 style="color: #C79A6E;"data-aos="zoom-in">D’SAKI Organic Foods</h4>
+        <p class="mt-2" style="line-height:1.7;"data-aos="zoom-in">
+          Women-Led Millet Nutrition Company crafting clean, sprouted millet-based foods for holistic wellness.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-2">
+        <h6 class="footer-title"data-aos="zoom-in">Quick Links</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="about.html" >About Us</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="Doctor-Kits.html" >Doctor Kits</a></li>
+          <li><a href="#" >Recipes</a></li>
+          <li><a href="#" >Bulk Orders</a></li>
+          <li><a href="contact.html" >Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- CUSTOMER CARE -->
+      <div class="col-md-3">
+        <h6 class="footer-title"data-aos="zoom-in">Customer Care</h6>
+        <ul class="list-unstyled" style="line-height:2;" data-aos="zoom-in">
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h6 class="footer-title" data-aos="zoom-in">Contact</h6>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-envelope-fill"></i>
+          <a href="mailto:dsakifoods@gmail.com" >dsakifoods@gmail.com</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-telephone-fill"></i>
+          <a href="tel:+919943133599">+91 99431 33599</a>
+        </p>
+
+        <p class="d-flex footer-icons align-items-start mb-2" data-aos="zoom-in">
+          <i class="bi bi-geo-alt-fill"></i> Chennai, Tamil Nadu
+        </p>
+
+        <!-- SOCIAL ICONS (OPTIONAL) -->
+        <div class="footer-social mt-3" data-aos="zoom-in">
+          <i class="bi bi-instagram" ></i>
+          <i class="bi bi-facebook" ></i>
+          <i class="bi bi-youtube" ></i>
+          <i class="bi bi-whatsapp"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="text-center mt-5 pt-3" style="border-top:1px solid #C79A6E33;">
+      <p class="m-0" style="color:#FFFFFFB3;">© 2025 D’SAKI Organic Foods. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+  document.getElementById("cartCount").innerText = cart.length;
+}
+updateCartCount();
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -457,6 +457,244 @@ window.onload = function () {
 };
 </script>
 
+
+
+<script>
+/* BUY NOW -> Checkout modal + create COD order
+   Drop-in script: paste just above </body>
+*/
+(function(){
+  // helper: read product id from url and product object from page variables
+  function readPid() {
+    try { return new URLSearchParams(window.location.search).get("id"); } catch(e){ return null; }
+  }
+  // try to get product object variable names used in your page: 'p' or getProductById/currentProduct
+  function getCurrentProduct() {
+    if (typeof currentProduct !== "undefined" && currentProduct) return currentProduct;
+    if (typeof p !== "undefined" && p) return p;
+    const pid = readPid();
+    if (pid && typeof products !== "undefined" && products[pid]) return Object.assign({ id: pid }, products[pid]);
+    if (pid && typeof productsData !== "undefined") return (productsData || []).find(x=>x.id===pid) || null;
+    return null;
+  }
+
+  // create and inject Bootstrap modal (only once)
+  function injectModal() {
+    if (document.getElementById("dsakiBuyNowModal")) return;
+    const modalHtml = `
+<div class="modal fade" id="dsakiBuyNowModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="dsakiBuyNowForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Checkout — Cash on Delivery</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="dsakiOrderProduct" class="mb-3"></div>
+
+          <div class="mb-2">
+            <label class="form-label">Full Name</label>
+            <input required name="name" class="form-control" placeholder="Your name">
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6 mb-2">
+              <label class="form-label">Phone</label>
+              <input required name="phone" class="form-control" placeholder="Phone number">
+            </div>
+            <div class="col-6 mb-2">
+              <label class="form-label">Pincode</label>
+              <input required name="pincode" class="form-control" placeholder="PIN code">
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea required name="address" class="form-control" rows="2" placeholder="House, Street, City"></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Email (optional)</label>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com">
+          </div>
+
+          <div class="form-text mt-2">Payment: <strong>Cash on Delivery</strong></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="dsakiPlaceOrderBtn" type="submit" class="btn btn-primary">Place Order (COD)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+`;
+    document.body.insertAdjacentHTML("beforeend", modalHtml);
+  }
+
+  // show modal and populate product info
+  function openCheckoutModal() {
+    const product = getCurrentProduct();
+    if (!product) {
+      alert("Product information not available.");
+      return;
+    }
+
+    // get qty/weight UI if present on page
+    const qtyEl = document.querySelector(".qty-input");
+    const weightEl = document.querySelector(".weight-select");
+    const qty = qtyEl ? Math.max(1, Number(qtyEl.value)||1) : 1;
+    const weight = weightEl ? (weightEl.value || product.size || "250g") : (product.size || "250g");
+
+    const productHtml = `
+      <div class="d-flex align-items-center gap-3">
+        <img src="${product.img || ''}" style="width:80px;height:80px;object-fit:contain;border-radius:8px" alt="${(product.title||product.name)||''}">
+        <div>
+          <div style="font-weight:700">${product.title || product.name || ""}</div>
+          <div class="text-muted small">${weight} × ${qty} • ₹${(product.price||0)} each</div>
+        </div>
+      </div>
+    `;
+    document.getElementById("dsakiOrderProduct").innerHTML = productHtml;
+
+    // show modal via Bootstrap
+    const bsModalEl = document.getElementById("dsakiBuyNowModal");
+    const bsModal = new bootstrap.Modal(bsModalEl);
+    bsModal.show();
+
+    // attach submit handler (only once)
+    const form = document.getElementById("dsakiBuyNowForm");
+    if (!form.dataset._dsakiHandler) {
+      form.dataset._dsakiHandler = "1";
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        placeOrderCOD(product, qty, weight, bsModal);
+      });
+    }
+  }
+
+  // validate and create order
+  function placeOrderCOD(product, qty, weight, bsModalInstance) {
+    const form = document.getElementById("dsakiBuyNowForm");
+    const fm = new FormData(form);
+    const name = (fm.get("name") || "").trim();
+    const phone = (fm.get("phone") || "").trim();
+    const address = (fm.get("address") || "").trim();
+    const pincode = (fm.get("pincode") || "").trim();
+    const email = (fm.get("email") || "").trim();
+
+    if (!name || !phone || !address || !pincode) {
+      alert("Please fill name, phone, address and pincode.");
+      return;
+    }
+
+    // prepare order object
+    const orderId = "DSK" + Date.now();
+    const item = {
+      id: product.id || readPid() || ("pid-"+Date.now()),
+      title: product.title || product.name || "",
+      price: product.price || 0,
+      qty: Number(qty) || 1,
+      weight: weight || (product.size||"250g"),
+      img: product.img || ""
+    };
+
+    const order = {
+      orderId,
+      createdAt: new Date().toISOString(),
+      paymentMethod: "COD",
+      status: "Pending",
+      customer: { name, phone, address, pincode, email },
+      items: [ item ],
+      totalAmount: (item.price || 0) * (item.qty || 1)
+    };
+
+    // save orders array to localStorage
+    try {
+      const orders = JSON.parse(localStorage.getItem("dsakiOrders") || "[]");
+      orders.push(order);
+      localStorage.setItem("dsakiOrders", JSON.stringify(orders));
+    } catch (e) {
+      console.error("Failed to save order:", e);
+    }
+
+    // Optionally add this item to cart as well (so cart UI matches) - here we clear cart to simulate checkout
+    try {
+      localStorage.removeItem("dsakiCart"); // clear cart after placing order
+    } catch(e){}
+
+    // Update badge (if present)
+    try {
+      const badge = document.getElementById("cartCount");
+      if (badge) badge.innerText = 0;
+    } catch(e){}
+
+    // hide modal and show success message
+    try {
+      bsModalInstance.hide();
+    } catch(e){}
+
+    // show simple confirmation (you can replace with a nicer UI)
+    const msg = `Order placed successfully!\nOrder ID: ${orderId}\nPayment: Cash on Delivery\nWe will contact you soon.`;
+    // small success UI: show Bootstrap modal alert
+    showOrderSuccess(orderId, msg);
+  }
+
+  // success modal (simple)
+  function showOrderSuccess(orderId, message) {
+    const id = "dsakiOrderSuccessModal";
+    if (!document.getElementById(id)) {
+      document.body.insertAdjacentHTML("beforeend", `
+      <div class="modal fade" id="${id}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Order Confirmed</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="${id}-body"></div>
+            <div class="modal-footer">
+              <a href="index.html" class="btn btn-secondary">Continue Shopping</a>
+           
+            </div>
+          </div>
+        </div>
+      </div>
+      `);
+    }
+    document.getElementById(id + "-body").innerText = message;
+    const bs = new bootstrap.Modal(document.getElementById(id));
+    bs.show();
+  }
+
+  // attach to existing Buy Now buttons (.btn-buy). If button already has click, we add behavior in addition.
+  function attachBuyNowHandlers() {
+    injectModal();
+    const buys = Array.from(document.querySelectorAll(".btn-buy"));
+    buys.forEach(btn => {
+      if (btn.dataset._dsakiBuyAttached === "1") return;
+      btn.dataset._dsakiBuyAttached = "1";
+      btn.addEventListener("click", function(ev){
+        ev && ev.preventDefault && ev.preventDefault();
+        openCheckoutModal();
+      });
+    });
+  }
+
+  // init on DOM ready
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachBuyNowHandlers);
+  } else {
+    attachBuyNowHandlers();
+  }
+
+  // expose for debug if needed
+  window.__dsaki_openCheckout = openCheckoutModal;
+})();
+</script>
+
 <footer>
   <div class="container">
     <div class="row gy-4">

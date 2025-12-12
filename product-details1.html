@@ -925,6 +925,335 @@ if (currentProduct) {
     "<p>Product not found.</p>";
 }
 </script>
+<script>
+/* DROP-IN: Add-to-cart behaviour (no HTML changes) */
+(function () {
+  // safe helpers (use existing ones if present)
+  const getProductByIdSafe = typeof getProductById === "function"
+    ? getProductById
+    : function (id) { return (window.productsData || []).find(p => p.id === id); };
+
+  const readIdFromUrl = function () {
+    try {
+      return new URLSearchParams(window.location.search).get("id");
+    } catch (e) {
+      return null;
+    }
+  };
+
+  // update cart badge (use existing updateCartCount if exists)
+  const updateCartCountSafe = function () {
+    if (typeof updateCartCount === "function") {
+      try { updateCartCount(); return; } catch (e) { /* fall through */ }
+    }
+    const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+    const el = document.getElementById("cartCount");
+    if (el) el.innerText = cart.length;
+  };
+
+  // main add to cart logic
+  function addCurrentProductToCart() {
+    // try to use currentProduct if page defined it
+    let p = (typeof currentProduct !== "undefined" && currentProduct) ? currentProduct : null;
+
+    if (!p) {
+      const id = readIdFromUrl();
+      if (!id) { alert("Product id not found."); return; }
+      p = getProductByIdSafe(id);
+    }
+
+    if (!p) { alert("Product data not found."); return; }
+
+    const weight = p.size || "250g";
+    const qty = 1;
+
+    const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+    const idx = cart.findIndex(item => item.id === p.id && item.weight === weight);
+
+    if (idx !== -1) {
+      cart[idx].qty = (cart[idx].qty || 0) + qty;
+    } else {
+      cart.push({
+        id: p.id,
+        title: p.title,
+        price: p.price,
+        img: p.img,
+        qty: qty,
+        weight: weight
+      });
+    }
+
+    localStorage.setItem("dsakiCart", JSON.stringify(cart));
+    updateCartCountSafe();
+
+    // small visual feedback if button exists
+    try {
+      const btn = document.querySelector(".btn-buy") || document.querySelector("[data-add-to-cart]");
+      if (btn) {
+        const orig = btn.innerText;
+        btn.innerText = "Added ✓";
+        btn.disabled = true;
+        setTimeout(() => { btn.innerText = orig; btn.disabled = false; }, 900);
+      } else {
+        // fallback quick alert
+        // alert("Added to cart");
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  // attach to existing Add to Cart button (first .btn-buy that contains "Add to Cart" text)
+  function attachHandler() {
+    // Prefer a button whose text contains "Add to Cart"
+    const all = Array.from(document.querySelectorAll(".btn-buy"));
+    let btn = all.find(b => /add to cart/i.test((b.textContent || b.innerText || "").trim()));
+    if (!btn) btn = document.querySelector(".btn-buy"); // fallback to any .btn-buy
+    if (!btn) {
+      // also try another common selector
+      btn = document.querySelector("[data-add-to-cart]") || null;
+    }
+    if (!btn) return; // nothing to attach to
+
+    // avoid double-attachment
+    if (btn.dataset._addToCartAttached === "1") return;
+    btn.dataset._addToCartAttached = "1";
+
+    btn.addEventListener("click", function (ev) {
+      // prevent interfering with other Buy Now logic if they use same button - still add to cart then continue
+      try { ev && ev.preventDefault && ev.preventDefault(); } catch (e) {}
+      addCurrentProductToCart();
+    }, { passive: true });
+  }
+
+  // attach on DOM ready
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachHandler);
+    document.addEventListener("DOMContentLoaded", updateCartCountSafe);
+  } else {
+    attachHandler();
+    updateCartCountSafe();
+  }
+
+  // expose for debugging (optional)
+  window.__dsaki_addToCart = addCurrentProductToCart;
+})();
+</script>
+<script>
+/* BUY NOW COD drop-in for this product page
+   Paste this block just above </body>
+*/
+(function(){
+  // get current product from your page (currentProduct variable)
+  function getProduct() {
+    if (typeof currentProduct !== "undefined" && currentProduct) return currentProduct;
+    // fallback read id then look up in productsData
+    try {
+      const pid = new URLSearchParams(window.location.search).get("id");
+      if (pid && Array.isArray(window.productsData)) {
+        return window.productsData.find(x=>x.id===pid) || null;
+      }
+    } catch(e){}
+    return null;
+  }
+
+  // inject checkout modal (if not present)
+  function injectModal() {
+    if (document.getElementById("dsakiBuyNowModal")) return;
+    const html = `
+<div class="modal fade" id="dsakiBuyNowModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form id="dsakiBuyNowForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title">Checkout — Cash on Delivery</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="dsakiOrderProduct" class="mb-3"></div>
+
+          <div class="mb-2">
+            <label class="form-label">Full Name</label>
+            <input required name="name" class="form-control" placeholder="Your name">
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6 mb-2">
+              <label class="form-label">Phone</label>
+              <input required name="phone" class="form-control" placeholder="Phone number">
+            </div>
+            <div class="col-6 mb-2">
+              <label class="form-label">Pincode</label>
+              <input required name="pincode" class="form-control" placeholder="PIN code">
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Address</label>
+            <textarea required name="address" class="form-control" rows="2" placeholder="House, Street, City"></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Email (optional)</label>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com">
+          </div>
+
+          <div class="form-text mt-2">Payment: <strong>Cash on Delivery</strong></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="dsakiPlaceOrderBtn" type="submit" class="btn btn-primary">Place Order (COD)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+`;
+    document.body.insertAdjacentHTML("beforeend", html);
+  }
+
+  // show modal with product info and attach submit handler
+  function openCheckoutModal() {
+    const product = getProduct();
+    if (!product) {
+      alert("Product data not available.");
+      return;
+    }
+
+    // qty & weight defaults (this page has none) -> default to 1 and product.size
+    const qty = 1;
+    const weight = product.size || "250g";
+
+    const productHtml = `
+      <div class="d-flex align-items-center gap-3">
+        <img src="${product.img || ''}" style="width:80px;height:80px;object-fit:contain;border-radius:8px" alt="${product.title||''}">
+        <div>
+          <div style="font-weight:700">${product.title || ''}</div>
+          <div class="text-muted small">${weight} × ${qty} • ₹${product.price || 0} each</div>
+        </div>
+      </div>
+    `;
+    document.getElementById("dsakiOrderProduct").innerHTML = productHtml;
+
+    const modalEl = document.getElementById("dsakiBuyNowModal");
+    const bsModal = new bootstrap.Modal(modalEl);
+    bsModal.show();
+
+    // attach submit handler once
+    const form = document.getElementById("dsakiBuyNowForm");
+    if (!form.dataset._dsakiHandler) {
+      form.dataset._dsakiHandler = "1";
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        placeOrderCod(product, qty, weight, bsModal);
+      });
+    }
+  }
+
+  // create order, save to localStorage dsakiOrders, clear cart, update badge, show success
+  function placeOrderCod(product, qty, weight, bsModalInstance) {
+    const form = document.getElementById("dsakiBuyNowForm");
+    const fm = new FormData(form);
+    const name = (fm.get("name") || "").trim();
+    const phone = (fm.get("phone") || "").trim();
+    const address = (fm.get("address") || "").trim();
+    const pincode = (fm.get("pincode") || "").trim();
+    const email = (fm.get("email") || "").trim();
+
+    if (!name || !phone || !address || !pincode) {
+      alert("Please fill name, phone, address and pincode.");
+      return;
+    }
+
+    const orderId = "DSK" + Date.now();
+    const item = {
+      id: product.id || ("pid-"+Date.now()),
+      title: product.title || "",
+      price: product.price || 0,
+      qty: Number(qty) || 1,
+      weight: weight || (product.size||"250g"),
+      img: product.img || ""
+    };
+
+    const order = {
+      orderId,
+      createdAt: new Date().toISOString(),
+      paymentMethod: "COD",
+      status: "Pending",
+      customer: { name, phone, address, pincode, email },
+      items: [ item ],
+      totalAmount: (item.price || 0) * (item.qty || 1)
+    };
+
+    // save to dsakiOrders
+    try {
+      const orders = JSON.parse(localStorage.getItem("dsakiOrders") || "[]");
+      orders.push(order);
+      localStorage.setItem("dsakiOrders", JSON.stringify(orders));
+    } catch (err) {
+      console.error(err);
+    }
+
+    // clear cart to simulate checkout
+    try { localStorage.removeItem("dsakiCart"); } catch(e){}
+
+    // update badge if exists
+    try {
+      const badge = document.getElementById("cartCount");
+      if (badge) badge.innerText = 0;
+    } catch(e){}
+
+    try { bsModalInstance.hide(); } catch(e){}
+
+    // show confirmation modal
+    showSuccess(orderId);
+  }
+
+  function showSuccess(orderId) {
+    const id = "dsakiOrderSuccessModal";
+    if (!document.getElementById(id)) {
+      document.body.insertAdjacentHTML("beforeend", `
+      <div class="modal fade" id="${id}" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Order Confirmed</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="${id}-body"></div>
+            <div class="modal-footer">
+              <a href="index.html" class="btn btn-secondary">Continue Shopping</a>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+      `);
+    }
+    document.getElementById(id + "-body").innerText = `Order placed successfully!\nOrder ID: ${orderId}\nPayment: Cash on Delivery. We will contact you soon.`;
+    const bs = new bootstrap.Modal(document.getElementById(id));
+    bs.show();
+  }
+
+  // expose buyNow globally (your page calls buyNow())
+  window.buyNow = function() {
+    injectModal();
+    openCheckoutModal();
+  };
+
+  // ensure cart badge updates on load
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("dsakiCart") || "[]");
+    const el = document.getElementById("cartCount");
+    if (el) el.innerText = cart.length;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+  } else {
+    updateCartCount();
+  }
+})();
+</script>
 
 <footer>
   <div class="container">
